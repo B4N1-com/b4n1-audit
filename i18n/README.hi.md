@@ -8,10 +8,17 @@
 
 सुरक्षा और कोड-गुणवत्ता स्कैनर - एक देशी कोर, पायथन, जावास्क्रिप्ट, जावा और सी# के लिए पतले रैपर।
 
-[![PyPI](https://img.shields.io/pypi/v/b4n1-audit.svg)](https://pypi.org/project/b4n1-audit/)
-[![Python](https://img.shields.io/pypi/pyversions/b4n1-audit.svg)](https://pypi.org/project/b4n1-audit/)
-[![Downloads](https://img.shields.io/pepy/dt/b4n1-audit.svg)](https://pypi.org/project/b4n1-audit/)
 [![License](https://img.shields.io/badge/license-BUSL--1.1-blue.svg)](LICENSE)
+[![PyPI](https://img.shields.io/pypi/v/b4n1-audit.svg)](https://pypi.org/project/b4n1-audit/)
+[![PyPI downloads](https://img.shields.io/pypi/dm/b4n1-audit.svg)](https://pypi.org/project/b4n1-audit/)
+[![Pepy downloads](https://img.shields.io/pepy/dt/b4n1-audit.svg)](https://pepy.tech/project/b4n1-audit)
+[![npm](https://img.shields.io/npm/v/b4n1-audit.svg)](https://www.npmjs.com/package/b4n1-audit)
+[![npm downloads](https://img.shields.io/npm/dm/b4n1-audit.svg)](https://www.npmjs.com/package/b4n1-audit)
+[![NuGet](https://img.shields.io/nuget/v/B4n1Audit.svg)](https://www.nuget.org/packages/B4n1Audit)
+[![NuGet downloads](https://img.shields.io/nuget/dt/B4n1Audit.svg)](https://www.nuget.org/packages/B4n1Audit)
+[![RubyGems](https://img.shields.io/gem/v/b4n1-audit.svg)](https://rubygems.org/gems/b4n1-audit)
+[![Packagist](https://img.shields.io/packagist/v/b4n1/b4n1-audit.svg)](https://packagist.org/packages/b4n1/b4n1-audit)
+[![Go Reference](https://pkg.go.dev/badge/github.com/B4N1-com/b4n1-audit/sdks/go.svg)](https://pkg.go.dev/github.com/B4N1-com/b4n1-audit/sdks/go)
 
 के लिए पायथन रैपर `b4n1-audit` इंजन - एक सुरक्षा और कोड-गुणवत्ता
 स्कैनर जो एकल पूर्व संकलित बाइनरी के रूप में शिप होता है। बाइनरी को प्रति बंडल किया गया है
