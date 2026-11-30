@@ -20,6 +20,8 @@ Security and code-quality scanner — one native core, thin wrappers for Python,
 [![Packagist](https://img.shields.io/packagist/v/b4n1/b4n1-audit.svg)](https://packagist.org/packages/b4n1/b4n1-audit)
 [![Go Reference](https://pkg.go.dev/badge/github.com/B4N1-com/b4n1-audit/sdks/go.svg)](https://pkg.go.dev/github.com/B4N1-com/b4n1-audit/sdks/go)
 
+> **📖 Full manual — [b4n1-com.github.io/b4n1-audit](https://b4n1-com.github.io/b4n1-audit/)**
+
 Python wrapper for the `b4n1-audit` engine — a security and code-quality
 scanner that ships as a single precompiled binary. The binary is bundled per
 platform inside the wheel; there is nothing to compile and no external runtime.
