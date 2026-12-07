@@ -1,10 +1,10 @@
 {
   "name": "b4n1-audit",
-  "version": "0.1.6",
+  "version": "0.3.3",
   "description": "B4N1 Audit SDK for JavaScript — security & code quality scanner with bundled binary",
   "main": "src/index.js",
   "types": "src/index.d.ts",
-  "license": "SEE LICENSE IN LICENSE.md",
+  "license": "BUSL-1.1",
   "files": [
     "src",
     "bin",
@@ -14,7 +14,7 @@
     "b4n1_audit_presentation.png"
   ],
   "scripts": {
-    "test": "node test/smoke.js"
+    "test": "node test_sdk.js"
   },
   "keywords": [
     "security",

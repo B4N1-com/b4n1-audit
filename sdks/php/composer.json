@@ -1,17 +1,37 @@
 {
   "name": "b4n1/b4n1-audit",
-  "description": "Sovereign security audit - static analysis engine (PHP wrapper of the precompiled binary)",
+  "description": "Sovereign security audit - static analysis engine with a bundled binary.",
   "type": "library",
+  "version": "0.3.3",
   "license": "BUSL-1.1",
+  "keywords": [
+    "audit",
+    "security",
+    "static-analysis",
+    "sovereign"
+  ],
+  "authors": [
+    {
+      "name": "Bani Montoya",
+      "email": "b4n1@b4n1.com"
+    }
+  ],
+  "homepage": "https://b4n1.com",
   "require": {
-    "php": ">=8.0"
+    "php": ">=8.1"
   },
   "autoload": {
     "psr-4": {
       "B4N1\\Audit\\": "src/"
     }
   },
-  "bin": [
-    "bin/b4n1-audit-linux-amd64"
-  ]
+  "archive": {
+    "include": [
+      "src/",
+      "bin/",
+      "README.md",
+      "LICENSE",
+      "EULA.txt"
+    ]
+  }
 }

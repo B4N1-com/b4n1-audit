@@ -1,13 +1,12 @@
 Gem::Specification.new do |s|
   s.name = "b4n1-audit"
-  s.version = "0.1.6"
-  s.summary = "Sovereign security audit — static analysis engine"
-  s.description = "Ruby wrapper of the precompiled b4n1-audit binary (one-binary-N-wrappers)."
+  s.version = "0.3.3"
+  s.summary = "Security and code-quality scanner with a bundled binary"
+  s.description = "Thin Ruby wrapper around the b4n1-audit binary (7 platforms bundled)."
   s.authors = ["Bani Montoya"]
-  s.email = "b4n1@b4n1.com"
-  s.homepage = "https://b4n1.com"
-  s.license = "BUSL-1.1"
-  s.required_ruby_version = ">= 2.7.0"
-  s.files = Dir["lib/**/*.rb"] + Dir["bin/*"] + ["LICENSE", "EULA.txt"]
+  s.email = "banimontoya@gmail.com"
+  s.files = Dir["lib/**/*", "bin/*"]
   s.require_paths = ["lib"]
+  s.license = "BUSL-1.1"
+  s.homepage = "https://github.com/B4N1-com/b4n1-audit"
 end

@@ -6,7 +6,7 @@
     <Nullable>enable</Nullable>
     <RootNamespace>B4n1Audit</RootNamespace>
     <AssemblyName>B4n1Audit</AssemblyName>
-    <Version>0.1.6</Version>
+    <Version>0.3.3</Version>
     <Authors>Bani Montoya</Authors>
     <Email>banimontoya@gmail.com</Email>
     <Description>B4N1 Audit SDK for .NET — security &amp; code quality scanner with bundled binary</Description>
@@ -16,7 +16,11 @@
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <Company>B4N1</Company>
     <!-- Packaging/license: public package (task 952f7022). -->
-    <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
+    <!-- `dotnet pack` already packs; generating on build made Pack run before
+         Build when the incremental cache said "up to date" right after the
+         publisher deleted bin/Release, which failed with NU5026 (the .dll to
+         pack did not exist). The other SDKs declare false for this reason. -->
+    <GeneratePackageOnBuild>false</GeneratePackageOnBuild>
   </PropertyGroup>
 
   <ItemGroup>
