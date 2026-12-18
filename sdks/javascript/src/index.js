@@ -6,7 +6,7 @@
  *   const report = run("json", ".");   // objeto si la salida es JSON, si no string
  */
 const { execFileSync } = require("child_process");
-const { binaryPath } = require("./binary");
+const { binaryPath, ResolveError, VERSION } = require("./binary");
 
 class AuditError extends Error {
   /** Fallo tipado del binario o del entorno (§5: loud, nunca silencioso). */
@@ -31,10 +31,20 @@ function normalize(all) {
   return { args, options };
 }
 
+/** Ruta del motor (lanza AuditError con el código tipado si no se resuelve). */
+function resolveBinary() {
+  try {
+    return binaryPath();
+  } catch (e) {
+    if (e instanceof ResolveError) throw new AuditError(e.message);
+    throw e;
+  }
+}
+
 /** Invoca el binario con *args* y devuelve stdout crudo. Exit ≠ 0 → AuditError. */
 function runRaw(...rest) {
   const { args, options } = normalize(rest);
-  const bin = binaryPath();
+  const bin = resolveBinary();
   const argv = Array.isArray(args) ? args : [String(args)];
   try {
     return execFileSync(bin, argv, {
@@ -64,4 +74,15 @@ function run(...rest) {
   return out;
 }
 
-module.exports = { run, runRaw, binaryPath, AuditError };
+/** Devuelve la ruta del motor (env > caché verificada > descarga del release). */
+function resolvePath() {
+  return resolveBinary();
+}
+
+module.exports = {
+  run,
+  runRaw,
+  binaryPath: resolvePath,
+  AuditError,
+  VERSION,
+};

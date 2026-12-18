@@ -6,11 +6,11 @@
 
     <groupId>com.b4n1</groupId>
     <artifactId>b4n1-audit</artifactId>
-    <version>0.3.3</version>
+    <version>0.3.4</version>
     <packaging>jar</packaging>
 
     <name>b4n1-audit Java SDK</name>
-    <description>B4N1 Audit SDK for Java — security &amp; code quality scanner with bundled binary</description>
+    <description>B4N1 Audit SDK for Java — security &amp; code quality scanner (engine downloaded on first use)</description>
     <url>https://b4n1.com</url>
 
     <licenses>
@@ -52,13 +52,6 @@
     </distributionManagement>
 
     <build>
-        <resources>
-            <!-- Binarios empaquetados por plataforma (build-binaries.sh). -->
-            <resource>
-                <directory>native</directory>
-                <targetPath>native</targetPath>
-            </resource>
-        </resources>
         <plugins>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>

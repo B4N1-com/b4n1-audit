@@ -5,8 +5,8 @@ build-backend = "setuptools.build_meta"
 # Public SDK for b4n1-audit (BUSL-1.1 + EULA).
 [project]
 name = "b4n1-audit"
-version = "0.3.3"
-description = "B4N1 Audit SDK for Python — security & code quality scanner with bundled binary"
+version = "0.3.4"
+description = "B4N1 Audit SDK for Python — security & code quality scanner (engine downloaded on first use)"
 authors = [
     {name = "Bani Montoya", email = "banimontoya@gmail.com"}
 ]
@@ -27,8 +27,8 @@ Homepage = "https://b4n1.com"
 Repository = "https://github.com/B4N1-com/b4n1-audit"
 
 [tool.setuptools]
-packages = ["b4n1audit", "b4n1audit.bin"]
+packages = ["b4n1audit"]
 
-# Bundle the precompiled binaries (non-Python files) inside the wheel.
-[tool.setuptools.package-data]
-"b4n1audit.bin" = ["b4n1-audit-*"]
+# El paquete publicado NO lleva el motor: se descarga del release al primer uso
+# (arquitectura sin binarios, §10m 2026-12-14). Si aparece un package-data con
+# binarios aquí, el gate de publicación lo rechaza.

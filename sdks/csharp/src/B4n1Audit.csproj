@@ -6,10 +6,10 @@
     <Nullable>enable</Nullable>
     <RootNamespace>B4n1Audit</RootNamespace>
     <AssemblyName>B4n1Audit</AssemblyName>
-    <Version>0.3.3</Version>
+    <Version>0.3.4</Version>
     <Authors>Bani Montoya</Authors>
     <Email>banimontoya@gmail.com</Email>
-    <Description>B4N1 Audit SDK for .NET — security &amp; code quality scanner with bundled binary</Description>
+    <Description>B4N1 Audit SDK for .NET — security &amp; code quality scanner (engine downloaded on first use)</Description>
     <PackageTags>security;audit;scanner;sarif;static-analysis</PackageTags>
     <PackageProjectUrl>https://b4n1.com</PackageProjectUrl>
     <PackageLicenseFile>BUSL-1.1.txt</PackageLicenseFile>
@@ -29,9 +29,7 @@
     <None Include="EULA.txt" Pack="true" PackagePath="\" />
   </ItemGroup>
 
-  <!-- Binarios empaquetados por plataforma (build-binaries.sh los copia aquí). -->
-  <ItemGroup>
-    <Content Include="native\**" CopyToOutputDirectory="PreserveNewest" Pack="true" PackagePath="native\" />
-  </ItemGroup>
+  <!-- El paquete NO lleva el motor: se descarga del release al primer uso
+       (§10m 2026-12-14). Un Content= native\** aquí lo empotraría. -->
 
 </Project>

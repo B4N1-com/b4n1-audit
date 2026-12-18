@@ -9,7 +9,13 @@ export declare class AuditError extends Error {
   name: "AuditError";
 }
 
-/** Binario resuelto (B4N1_AUDIT_BIN > empaquetado > PATH > lanza AuditError). */
+/** Versión del SDK (el motor se pide al tag v<VERSION>). */
+export declare const VERSION: string;
+
+/**
+ * Ruta del motor: B4N1_AUDIT_BIN > caché verificada > descarga del release
+ * del tag (SHA-256 verificado antes de ejecutar). Lanza AuditError si no.
+ */
 export declare function binaryPath(): string;
 
 /**

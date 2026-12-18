@@ -1,9 +1,14 @@
-"""b4n1audit — wrapper Python del binario ``b4n1-audit`` (patrón one-binary-N-wrappers).
+"""b4n1audit — wrapper Python del binario ``b4n1-audit``.
+
+Arquitectura de entrega (§10m, decisión 2026-12-14): el paquete publicado lleva
+**solo el wrapper**; el motor viaja como asset del release del tag
+``v<version>``. ``binary_path()`` lo descarga al primer uso, verificando el
+SHA-256 contra ``SHA256SUMS`` del MISMO tag, y lo cachea. El segundo uso no
+toca la red. ``B4N1_AUDIT_BIN`` es la puerta offline y gana siempre.
 
 Contrato:
-- ``binary_path()`` resuelve el binario (env > empaquetado > PATH > fail loud §5).
-- ``run(*args)`` lo invoca como subproceso y devuelve el stdout parseado como
-  JSON (dict/list) cuando es JSON; ``run_raw`` devuelve el texto crudo.
+- ``binary_path()`` → resuelve (env > caché verificada > descarga del release).
+- ``run(*args)`` invoca y devuelve stdout parseado como JSON cuando lo es.
 - Exit ≠ 0 → ``AuditError`` con stderr tipado (nunca fallback silencioso).
 
 Este módulo NO reimplementa escaneo: solo localiza, invoca y parsea.
@@ -12,69 +17,24 @@ Este módulo NO reimplementa escaneo: solo localiza, invoca y parsea.
 from __future__ import annotations
 
 import json
-import os
-import platform
-import shutil
 import subprocess
-import sys
-from pathlib import Path
 from typing import Any, List, Optional, Union
 
-__version__ = "0.3.3"
+from ._resolve import BIN_ENV, ResolveError, resolve
 
-BIN_ENV = "B4N1_AUDIT_BIN"
-EXE = ".exe" if sys.platform == "win32" else ""
+__version__ = "0.3.4"
 
 
 class AuditError(RuntimeError):
     """Fallo tipado del binario o del entorno (§5: loud, nunca silencioso)."""
 
 
-def _platform_binary_name() -> Optional[str]:
-    """(so, arquitectura) → nombre empaquetado; None si la plataforma es desconocida."""
-    so = sys.platform
-    mach = platform.machine().lower()
-    arch = {
-        "x86_64": "amd64", "amd64": "amd64",
-        "aarch64": "arm64", "arm64": "arm64",
-        "i386": "ia32", "i686": "ia32",
-    }.get(mach)
-    if arch is None:
-        return None
-    if so.startswith("linux"):
-        return f"b4n1-audit-linux-{arch}{EXE}"
-    if so == "darwin":
-        return f"b4n1-audit-macos-{'arm64' if arch == 'arm64' else 'x64'}"
-    if sys.platform == "win32":
-        return f"b4n1-audit-windows-{arch}.exe"
-    return None
-
-
 def binary_path() -> str:
-    """Resuelve el binario. Orden: B4N1_AUDIT_BIN > empaquetado > PATH > error."""
-    searched: List[str] = []
-
-    env_bin = os.environ.get(BIN_ENV, "").strip()
-    if env_bin:
-        if Path(env_bin).is_file():
-            return env_bin
-        searched.append(f"{BIN_ENV}={env_bin} (no existe)")
-
-    name = _platform_binary_name()
-    if name:
-        bundled = Path(__file__).parent / "bin" / name
-        searched.append(str(bundled))
-        if bundled.is_file():
-            return str(bundled)
-
-    on_path = shutil.which("b4n1-audit")
-    if on_path:
-        return on_path
-    searched.append("PATH: b4n1-audit")
-
-    raise AuditError(
-        "b4n1-audit binario no resuelto — probado: " + " | ".join(searched)
-    )
+    """Ruta ejecutable del motor (lanza ``AuditError`` con el código tipado)."""
+    try:
+        return resolve(__version__)
+    except ResolveError as exc:
+        raise AuditError(str(exc)) from exc
 
 
 def run_raw(*args: str, timeout: Optional[int] = None) -> str:

@@ -4,8 +4,6 @@ import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
-import java.nio.file.Files;
-import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.TimeUnit;
@@ -20,8 +18,8 @@ import java.util.stream.Collectors;
  */
 public final class B4n1Audit {
 
-    private static final String BIN_ENV = "B4N1_AUDIT_BIN";
-    private static final String BINARY = "b4n1-audit";
+    /** Versión del SDK (el motor se pide al tag v&lt;SDK_VERSION&gt;). */
+    public static final String SDK_VERSION = Resolver.SDK_VERSION;
 
     /** Fallo tipado del binario o del entorno (§5: loud, nunca silencioso). */
     public static final class AuditException extends RuntimeException {
@@ -32,55 +30,19 @@ public final class B4n1Audit {
 
     private B4n1Audit() {}
 
-    /** (so, arquitectura) → nombre empaquetado; null si la plataforma es desconocida. */
+    /** Plataforma publicada para esta JVM; null si no está soportada. */
     static String platformBinaryName() {
-        String os = System.getProperty("os.name", "").toLowerCase();
-        String archRaw = System.getProperty("os.arch", "").toLowerCase();
-        String arch;
-        if (archRaw.equals("amd64") || archRaw.equals("x86_64")) arch = "amd64";
-        else if (archRaw.equals("aarch64") || archRaw.equals("arm64")) arch = "arm64";
-        else if (archRaw.equals("x86") || archRaw.equals("i386") || archRaw.equals("i686")) arch = "ia32";
-        else arch = null;
-        if (arch == null) return null;
-        if (os.contains("linux")) return "b4n1-audit-linux-" + arch;
-        if (os.contains("mac") || os.contains("darwin"))
-            return "b4n1-audit-macos-" + ("arm64".equals(arch) ? "arm64" : "x64");
-        if (os.contains("windows"))
-            return "b4n1-audit-windows-" + arch + ".exe";
-        return null;
+        String plat = Resolver.platformKey();
+        return plat == null ? null : Resolver.assetName(plat);
     }
 
-    /** Binario resuelto o AuditException con todo lo probado. */
+    /**
+     * Ruta del motor: {@code B4N1_AUDIT_BIN} (offline) &gt; caché verificada &gt;
+     * descarga del release del tag {@code v<version>}. Lanza {@link AuditException}
+     * con un código tipado ({@code audit-*}) cuando no puede.
+     */
     public static String binaryPath() {
-        List<String> searched = new ArrayList<>();
-
-        String envBin = System.getenv(BIN_ENV);
-        if (envBin != null && !envBin.isBlank()) {
-            if (Files.isRegularFile(Path.of(envBin))) return envBin;
-            searched.add(BIN_ENV + "=" + envBin + " (no existe)");
-        }
-
-        String name = platformBinaryName();
-        if (name != null) {
-            // Recurso empaquetado extraído al directorio temporal en runtime,
-            // o binario suelto junto al jar (native/ del paquete).
-            Path bundled = Path.of("native", name);
-            searched.add(bundled.toString());
-            if (Files.isRegularFile(bundled)) return bundled.toString();
-        }
-
-        String pathEnv = System.getenv("PATH");
-        if (pathEnv != null) {
-            for (String dir : pathEnv.split(java.io.File.pathSeparator)) {
-                if (dir.isBlank()) continue;
-                Path candidate = Path.of(dir, BINARY);
-                searched.add(candidate.toString());
-                if (Files.isRegularFile(candidate)) return candidate.toString();
-            }
-        }
-
-        throw new AuditException(
-            "b4n1-audit binario no resuelto — probado: " + String.join(" | ", searched));
+        return Resolver.binaryPath();
     }
 
     /** Invoca el binario; stdout crudo. Exit ≠ 0 → AuditException. */

@@ -8,12 +8,16 @@ using System.Text.Json;
 namespace B4n1Audit;
 
 /// <summary>
-/// Wrapper .NET del binario precompilado b4n1-audit (patrón one-binary-N-wrappers).
-/// Orden de resolución: B4N1_AUDIT_BIN &gt; binario empaquetado &gt; PATH &gt; error loud (§5).
+/// Wrapper .NET del motor b4n1-audit.
+///
+/// El paquete publicado lleva SOLO este wrapper: el motor viaja como asset del
+/// release del tag v&lt;SdkVersion&gt; y se descarga verificado al primer uso
+/// (ver <see cref="Resolver"/>).
 /// </summary>
 public static class B4n1Audit
 {
-    private const string BinEnv = "B4N1_AUDIT_BIN";
+    /// <summary>Versión del SDK (el motor se pide al tag v&lt;SdkVersion&gt;).</summary>
+    public const string SdkVersion = Resolver.SdkVersion;
 
     /// <summary>Fallo tipado del binario o del entorno (§5: loud, nunca silencioso).</summary>
     public class AuditException : Exception
@@ -21,56 +25,18 @@ public static class B4n1Audit
         public AuditException(string message) : base(message) { }
     }
 
-    /// <summary>(so, arquitectura) → nombre empaquetado; null si la plataforma es desconocida.</summary>
+    /// <summary>Nombre del asset para esta plataforma; null si no está publicada.</summary>
     public static string? PlatformBinaryName()
     {
-        string? arch = RuntimeInformation.ProcessArchitecture switch
-        {
-            Architecture.X64 => "amd64",
-            Architecture.Arm64 => "arm64",
-            Architecture.X86 => "ia32",
-            _ => null,
-        };
-        if (arch is null) return null;
-        if (RuntimeInformation.IsOSPlatform(OSPlatform.Linux))
-            return $"b4n1-audit-linux-{arch}";
-        if (RuntimeInformation.IsOSPlatform(OSPlatform.OSX))
-            return $"b4n1-audit-macos-{(arch == "arm64" ? "arm64" : "x64")}";
-        if (RuntimeInformation.IsOSPlatform(OSPlatform.Windows))
-            return $"b4n1-audit-windows-{arch}.exe";
-        return null;
+        var plat = Resolver.PlatformKey();
+        return plat is null ? null : Resolver.AssetName(plat);
     }
 
-    /// <summary>Binario resuelto o AuditException con todo lo probado.</summary>
-    public static string BinaryPath()
-    {
-        var searched = new StringBuilder();
-
-        var envBin = Environment.GetEnvironmentVariable(BinEnv);
-        if (!string.IsNullOrWhiteSpace(envBin))
-        {
-            if (File.Exists(envBin)) return envBin;
-            searched.Append(BinEnv).Append('=').Append(envBin).Append(" (no existe) | ");
-        }
-
-        var name = PlatformBinaryName();
-        if (name is not null)
-        {
-            var bundled = Path.Combine(AppContext.BaseDirectory, "native", name);
-            searched.Append(bundled).Append(" | ");
-            if (File.Exists(bundled)) return bundled;
-        }
-
-        foreach (var dir in (Environment.GetEnvironmentVariable("PATH") ?? "").Split(Path.PathSeparator))
-        {
-            if (dir.Length == 0) continue;
-            var candidate = Path.Combine(dir, "b4n1-audit");
-            searched.Append(candidate).Append(" | ");
-            if (File.Exists(candidate)) return candidate;
-        }
-
-        throw new AuditException($"b4n1-audit binario no resuelto — probado: {searched}");
-    }
+    /// <summary>
+    /// Ruta del motor: B4N1_AUDIT_BIN (offline) &gt; caché verificada &gt;
+    /// descarga del release. Lanza AuditException con código tipado (audit-*).
+    /// </summary>
+    public static string BinaryPath() => Resolver.BinaryPath();
 
     /// <summary>Invoca el binario; stdout crudo. Exit ≠ 0 → AuditException.</summary>
     public static string RunRaw(params string[] args) => RunRaw(null, args);

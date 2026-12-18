@@ -1,13 +1,12 @@
 {
   "name": "b4n1-audit",
-  "version": "0.3.3",
-  "description": "B4N1 Audit SDK for JavaScript — security & code quality scanner with bundled binary",
+  "version": "0.3.4",
+  "description": "B4N1 Audit SDK for JavaScript — security & code quality scanner (engine downloaded on first use)",
   "main": "src/index.js",
   "types": "src/index.d.ts",
   "license": "BUSL-1.1",
   "files": [
     "src",
-    "bin",
     "README.md",
     "EULA.txt",
     "LICENSE",
