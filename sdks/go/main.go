@@ -26,7 +26,7 @@ import (
 )
 
 // SDK_VERSION is the released version; the engine is fetched from tag v<version>.
-const SDK_VERSION = "0.3.4"
+const SDK_VERSION = "0.3.5"
 
 const (
 	binEnv      = "B4N1_AUDIT_BIN"

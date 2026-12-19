@@ -5,6 +5,6 @@
  * El motor descargado se pide al tag `v<VERSION>`: si esta constante y el
  * paquete publicado divergen, el primer uso pide un release que no existe.
  */
-const VERSION = "0.3.4";
+const VERSION = "0.3.5";
 
 module.exports = { VERSION };

@@ -2,7 +2,7 @@
   "name": "b4n1/b4n1-audit",
   "description": "Sovereign security audit - static analysis engine. The package carries no binary: the verified engine is downloaded for your platform on first use.",
   "type": "library",
-  "version": "0.3.4",
+  "version": "0.3.5",
   "license": "BUSL-1.1",
   "keywords": [
     "audit",

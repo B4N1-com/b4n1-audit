@@ -6,7 +6,7 @@
     <Nullable>enable</Nullable>
     <RootNamespace>B4n1Audit</RootNamespace>
     <AssemblyName>B4n1Audit</AssemblyName>
-    <Version>0.3.4</Version>
+    <Version>0.3.5</Version>
     <Authors>Bani Montoya</Authors>
     <Email>banimontoya@gmail.com</Email>
     <Description>B4N1 Audit SDK for .NET — security &amp; code quality scanner (engine downloaded on first use)</Description>

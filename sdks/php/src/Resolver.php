@@ -11,7 +11,7 @@ namespace B4N1\Audit;
  *      el SHA-256 ANTES de ejecutar y cachea
  */
 final class Resolver {
-    public const VERSION = "0.3.4";
+    public const VERSION = "0.3.5";
     public const BIN_ENV = "B4N1_AUDIT_BIN";
     private const CACHE_ENV = "B4N1_AUDIT_CACHE_DIR";
     private const BASE_ENV = "B4N1_AUDIT_RELEASE_BASE_URL";
