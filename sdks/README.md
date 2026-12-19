@@ -21,7 +21,7 @@ verifies and invokes `b4n1-audit`.
 | PHP | `b4n1/b4n1-audit` (Packagist) | `php/src/Resolver.php` |
 | Go | `github.com/B4N1-com/b4n1-audit/sdks/go` | `go/main.go` |
 | Java | `com.b4n1:b4n1-audit` (Maven Central) | `java/src/main/java/com/b4n1/audit/Resolver.java` |
-| C# | `B4n1Audit` (NuGet) | `csharp/src/Resolver.cs` |
+| C# | `b4n1.audit` (NuGet) | `csharp/src/Resolver.cs` |
 
 The same resolution contract is implemented once per language because each
 runtime has its own HTTP, hashing and filesystem APIs. The **contract** is
