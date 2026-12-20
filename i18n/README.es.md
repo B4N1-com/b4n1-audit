@@ -21,8 +21,8 @@ Escáner de seguridad y calidad del código: un núcleo nativo, contenedores del
 [![Go Reference](https://pkg.go.dev/badge/github.com/B4N1-com/b4n1-audit/sdks/go.svg)](https://pkg.go.dev/github.com/B4N1-com/b4n1-audit/sdks/go)
 
 Envoltorio de Python para el `b4n1-audit` motor: seguridad y calidad del código
-escáner que se envía como un único binario precompilado. El binario está empaquetado por
-plataforma dentro de la rueda; no hay nada que compilar ni tiempo de ejecución externo.
+escáner que se envía como un único binario precompilado. El binario se descarga por
+plataforma desde el release de GitHub en el primer uso; no hay nada que compilar ni tiempo de ejecución externo.
 
 ## Instalar
 
@@ -30,7 +30,7 @@ plataforma dentro de la rueda; no hay nada que compilar ni tiempo de ejecución 
 pip install b4n1-audit
 ```
 
-Requiere Python ≥ 3.8. Binario precompilado incluido (Linux x64/arm64, Windows x64).
+Requiere Python ≥ 3.8. El binario precompilado se descarga en el primer uso (Linux x64/arm64, Windows x64).
 
 ## Inicio rápido
 
@@ -43,7 +43,7 @@ sarif  = run("sarif", ".")    # SARIF document as text
 ```
 
 `run()` eleva `AuditError` (con el stderr del binario) cuando el proceso sale
-distinto de cero. Orden de resolución binaria: `B4N1_AUDIT_BIN` → binario incluido → `PATH`.
+distinto de cero. Orden de resolución binaria: `B4N1_AUDIT_BIN` → caché/descarga del release de GitHub → `PATH`.
 
 ## lo que escanea
 
@@ -61,7 +61,7 @@ El SDK expone la superficie completa del motor, por ejemplo:
 | `report` | Informe HTML autónomo |
 
 ```bash
-# via the bundled binary directly
+# via the resolved binary directly
 python -c "from b4n1audit import binary_path; import sys; print(binary_path())"
 $(python -c "from b4n1audit import binary_path; print(binary_path())") scan .
 ```
@@ -69,4 +69,4 @@ $(python -c "from b4n1audit import binary_path; print(binary_path())") scan .
 ## Licencia
 
 Distribuido bajo la licencia Business Source 1.1 (BUSL-1.1) más un EULA para
-el binario incluido. El código fuente es propietario.
+el binario del motor. El código fuente es propietario.

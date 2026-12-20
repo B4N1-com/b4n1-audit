@@ -21,8 +21,8 @@
 [![Go Reference](https://pkg.go.dev/badge/github.com/B4N1-com/b4n1-audit/sdks/go.svg)](https://pkg.go.dev/github.com/B4N1-com/b4n1-audit/sdks/go)
 
 Python 래퍼 `b4n1-audit` 엔진 — 보안 및 코드 품질
-단일 사전 컴파일된 바이너리로 제공되는 스캐너입니다. 바이너리는 다음과 같이 번들로 제공됩니다.
-바퀴 내부의 플랫폼; 컴파일할 것도 없고 외부 런타임도 없습니다.
+단일 사전 컴파일된 바이너리로 제공되는 스캐너입니다. 바이너리는 처음 사용할 때
+플랫폼용 GitHub 릴리스에서 내려받습니다. 컴파일할 것도 없고 외부 런타임도 없습니다.
 
 ## 설치하다
 
@@ -30,7 +30,7 @@ Python 래퍼 `b4n1-audit` 엔진 — 보안 및 코드 품질
 pip install b4n1-audit
 ```
 
-Python ≥ 3.8이 필요합니다. 미리 컴파일된 바이너리가 포함되어 있습니다(Linux x64/arm64, Windows x64).
+Python ≥ 3.8이 필요합니다. 미리 컴파일된 바이너리는 처음 사용할 때 내려받습니다(Linux x64/arm64, Windows x64).
 
 ## 빠른 시작
 
@@ -43,7 +43,7 @@ sarif  = run("sarif", ".")    # SARIF document as text
 ```
 
 `run()` 인상 `AuditError` (바이너리의 stderr 사용) 프로세스가 종료될 때
-0이 아닙니다. 바이너리 해결 순서: `B4N1_AUDIT_BIN` → 번들 바이너리 → `PATH`.
+0이 아닙니다. 바이너리 해결 순서: `B4N1_AUDIT_BIN` → 캐시/GitHub 릴리스 다운로드 → `PATH`.
 
 ## 검사 내용
 
@@ -61,7 +61,7 @@ SDK는 다음과 같이 전체 엔진 표면을 노출합니다.
 | `report` | 자체 포함된 HTML 보고서 |
 
 ```bash
-# via the bundled binary directly
+# via the resolved binary directly
 python -c "from b4n1audit import binary_path; import sys; print(binary_path())"
 $(python -c "from b4n1audit import binary_path; print(binary_path())") scan .
 ```
@@ -69,4 +69,4 @@ $(python -c "from b4n1audit import binary_path; print(binary_path())") scan .
 ## 특허
 
 Business Source License 1.1(BUSL-1.1)과 EULA에 따라 배포됩니다.
-번들 바이너리. 소스 코드는 독점적입니다.
+엔진 바이너리. 소스 코드는 독점적입니다.

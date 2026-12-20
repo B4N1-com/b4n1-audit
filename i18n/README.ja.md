@@ -21,8 +21,8 @@
 [![Go Reference](https://pkg.go.dev/badge/github.com/B4N1-com/b4n1-audit/sdks/go.svg)](https://pkg.go.dev/github.com/B4N1-com/b4n1-audit/sdks/go)
 
 の Python ラッパー `b4n1-audit` エンジン — セキ​​ュリティとコード品質
-単一のプリコンパイル済みバイナリとして出荷されるスキャナ。バイナリは次のようにバンドルされています
-ホイール内のプラットフォーム。コンパイルするものや外部ランタイムは何もありません。
+単一のプリコンパイル済みバイナリとして出荷されるスキャナ。バイナリは初回使用時に
+プラットフォーム向けの GitHub リリースからダウンロードされます。コンパイルするものや外部ランタイムは何もありません。
 
 ## インストール
 
@@ -30,7 +30,7 @@
 pip install b4n1-audit
 ```
 
-Python 3.8 以上が必要です。プリコンパイル済みバイナリが含まれています (Linux x64/arm64、Windows x64)。
+Python 3.8 以上が必要です。プリコンパイル済みバイナリは初回使用時にダウンロードされます (Linux x64/arm64、Windows x64)。
 
 ## クイックスタート
 
@@ -43,7 +43,7 @@ sarif  = run("sarif", ".")    # SARIF document as text
 ```
 
 `run()` 上げる `AuditError` (バイナリの標準エラー出力を使用して) プロセスが終了したとき
-ゼロではない。バイナリ解決順序: `B4N1_AUDIT_BIN` → バンドルされたバイナリ → `PATH`。
+ゼロではない。バイナリ解決順序: `B4N1_AUDIT_BIN` → キャッシュ/GitHub リリースのダウンロード → `PATH`。
 
 ## スキャンするもの
 
@@ -61,7 +61,7 @@ SDK は、エンジンの全表面を公開します。次に例を示します�
 | `report` | 自己完結型の HTML レポート |
 
 ```bash
-# via the bundled binary directly
+# via the resolved binary directly
 python -c "from b4n1audit import binary_path; import sys; print(binary_path())"
 $(python -c "from b4n1audit import binary_path; print(binary_path())") scan .
 ```
@@ -69,4 +69,4 @@ $(python -c "from b4n1audit import binary_path; print(binary_path())") scan .
 ## ライセンス
 
 ビジネス ソース ライセンス 1.1 (BUSL-1.1) と EULA に基づいて配布されます。
-バンドルされたバイナリ。ソースコードは独自のものです。
+エンジンのバイナリ。ソースコードは独自のものです。

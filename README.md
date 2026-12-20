@@ -23,8 +23,9 @@ Security and code-quality scanner — one native core, thin wrappers for Python,
 > **📖 Full manual — [b4n1-com.github.io/b4n1-audit](https://b4n1-com.github.io/b4n1-audit/)**
 
 Python wrapper for the `b4n1-audit` engine — a security and code-quality
-scanner that ships as a single precompiled binary. The binary is bundled per
-platform inside the wheel; there is nothing to compile and no external runtime.
+scanner that ships as a single precompiled binary. The SDK is a thin wrapper:
+on first use it downloads the binary for your platform from the GitHub release
+and verifies its SHA-256. There is nothing to compile and no external runtime.
 
 ## Install
 
@@ -32,7 +33,7 @@ platform inside the wheel; there is nothing to compile and no external runtime.
 pip install b4n1-audit
 ```
 
-Requires Python ≥ 3.8. Precompiled binary included (Linux x64/arm64, Windows x64).
+Requires Python ≥ 3.8. The precompiled binary is downloaded on first use (Linux x64/arm64, Windows x64).
 
 ## Quick start
 
@@ -45,7 +46,7 @@ sarif  = run("sarif", ".")    # SARIF document as text
 ```
 
 `run()` raises `AuditError` (with the binary's stderr) when the process exits
-non-zero. Binary resolution order: `B4N1_AUDIT_BIN` → bundled binary → `PATH`.
+non-zero. Binary resolution order: `B4N1_AUDIT_BIN` → cache / GitHub release download → `PATH`.
 
 ## What it scans
 
@@ -63,7 +64,7 @@ The SDK exposes the full engine surface, for example:
 | `report` | Self-contained HTML report |
 
 ```bash
-# via the bundled binary directly
+# via the resolved binary directly
 python -c "from b4n1audit import binary_path; import sys; print(binary_path())"
 $(python -c "from b4n1audit import binary_path; print(binary_path())") scan .
 ```
@@ -71,4 +72,4 @@ $(python -c "from b4n1audit import binary_path; print(binary_path())") scan .
 ## License
 
 Distributed under the Business Source License 1.1 (BUSL-1.1) plus an EULA for
-the bundled binary. Source code is proprietary.
+the engine binary. Source code is proprietary.

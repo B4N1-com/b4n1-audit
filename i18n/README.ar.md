@@ -21,8 +21,8 @@
 [![Go Reference](https://pkg.go.dev/badge/github.com/B4N1-com/b4n1-audit/sdks/go.svg)](https://pkg.go.dev/github.com/B4N1-com/b4n1-audit/sdks/go)
 
 غلاف بايثون لـ `b4n1-audit` المحرك - أمان وجودة التعليمات البرمجية
-الماسح الضوئي الذي يأتي كملف ثنائي واحد مترجم مسبقًا. يتم تجميع الثنائي لكل
-منصة داخل العجلة؛ لا يوجد شيء لتجميعه ولا يوجد وقت تشغيل خارجي.
+الماسح الضوئي الذي يأتي كملف ثنائي واحد مترجم مسبقًا. عند أول استخدام يتم تنزيل الثنائي لمنصتك
+من إصدار GitHub والتحقق من SHA-256 الخاص به؛ لا يوجد شيء لتجميعه ولا يوجد وقت تشغيل خارجي.
 
 ## ثَبَّتَ
 
@@ -30,7 +30,7 @@
 pip install b4n1-audit
 ```
 
-يتطلب بايثون ≥ 3.8. تم تضمين البرنامج الثنائي المترجم مسبقًا (Linux x64/arm64 وWindows x64).
+يتطلب بايثون ≥ 3.8. يتم تنزيل البرنامج الثنائي المترجم مسبقًا عند أول استخدام (Linux x64/arm64 وWindows x64).
 
 ## بداية سريعة
 
@@ -43,7 +43,7 @@ sarif  = run("sarif", ".")    # SARIF document as text
 ```
 
 `run()` يثير `AuditError` (مع stderr الثنائي) عند خروج العملية
-غير الصفر. ترتيب القرار الثنائي: `B4N1_AUDIT_BIN` → المجمعة الثنائية → `PATH`.
+غير الصفر. ترتيب القرار الثنائي: `B4N1_AUDIT_BIN` → ذاكرة مؤقتة/تنزيل من إصدار GitHub → `PATH`.
 
 ## ما يمسح
 
@@ -61,7 +61,7 @@ sarif  = run("sarif", ".")    # SARIF document as text
 | `report` | تقرير HTML قائم بذاته |
 
 ```bash
-# via the bundled binary directly
+# via the resolved binary directly
 python -c "from b4n1audit import binary_path; import sys; print(binary_path())"
 $(python -c "from b4n1audit import binary_path; print(binary_path())") scan .
 ```
@@ -69,4 +69,4 @@ $(python -c "from b4n1audit import binary_path; print(binary_path())") scan .
 ## رخصة
 
 يتم توزيعه بموجب ترخيص مصدر الأعمال 1.1 (BUSL-1.1) بالإضافة إلى اتفاقية ترخيص المستخدم النهائي (EULA) لـ
-الثنائي المجمعة. كود المصدر هو الملكية.
+ثنائي المحرك. كود المصدر هو الملكية.

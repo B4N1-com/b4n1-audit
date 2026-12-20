@@ -21,8 +21,8 @@ Scanner di sicurezza e qualità del codice: un core nativo, wrapper sottili per 
 [![Go Reference](https://pkg.go.dev/badge/github.com/B4N1-com/b4n1-audit/sdks/go.svg)](https://pkg.go.dev/github.com/B4N1-com/b4n1-audit/sdks/go)
 
 Wrapper Python per il file `b4n1-audit` motore: sicurezza e qualità del codice
-scanner fornito come singolo file binario precompilato. Il binario è raggruppato per
-piattaforma all'interno della ruota; non c'è niente da compilare e nessun runtime esterno.
+scanner fornito come singolo file binario precompilato. Il binario viene scaricato per
+piattaforma dalla release GitHub al primo uso; non c'è niente da compilare e nessun runtime esterno.
 
 ## Installare
 
@@ -30,7 +30,7 @@ piattaforma all'interno della ruota; non c'è niente da compilare e nessun runti
 pip install b4n1-audit
 ```
 
-Richiede Python ≥ 3.8. Binario precompilato incluso (Linux x64/arm64, Windows x64).
+Richiede Python ≥ 3.8. Il binario precompilato viene scaricato al primo uso (Linux x64/arm64, Windows x64).
 
 ## Avvio rapido
 
@@ -43,7 +43,7 @@ sarif  = run("sarif", ".")    # SARIF document as text
 ```
 
 `run()` rilanci `AuditError` (con lo stderr del binario) quando il processo termina
-diverso da zero. Ordine di risoluzione binaria: `B4N1_AUDIT_BIN` → binario in bundle → `PATH`.
+diverso da zero. Ordine di risoluzione binaria: `B4N1_AUDIT_BIN` → cache/download dalla release GitHub → `PATH`.
 
 ## Cosa scansiona
 
@@ -61,7 +61,7 @@ L'SDK espone l'intera superficie del motore, ad esempio:
 | `report` | Report HTML autonomo |
 
 ```bash
-# via the bundled binary directly
+# via the resolved binary directly
 python -c "from b4n1audit import binary_path; import sys; print(binary_path())"
 $(python -c "from b4n1audit import binary_path; print(binary_path())") scan .
 ```
@@ -69,4 +69,4 @@ $(python -c "from b4n1audit import binary_path; print(binary_path())") scan .
 ## Licenza
 
 Distribuito con licenza Business Source 1.1 (BUSL-1.1) più un EULA per
-il binario in bundle. Il codice sorgente è proprietario.
+il binario del motore. Il codice sorgente è proprietario.

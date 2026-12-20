@@ -21,8 +21,8 @@ Scanner de segurança e qualidade de código — um núcleo nativo, thin wrapper
 [![Go Reference](https://pkg.go.dev/badge/github.com/B4N1-com/b4n1-audit/sdks/go.svg)](https://pkg.go.dev/github.com/B4N1-com/b4n1-audit/sdks/go)
 
 Wrapper Python para o `b4n1-audit` mecanismo - uma segurança e qualidade de código
-scanner que é fornecido como um único binário pré-compilado. O binário é empacotado por
-plataforma dentro da roda; não há nada para compilar e nenhum tempo de execução externo.
+scanner que é fornecido como um único binário pré-compilado. O binário é baixado por
+plataforma do release do GitHub no primeiro uso; não há nada para compilar e nenhum tempo de execução externo.
 
 ## Instalar
 
@@ -30,7 +30,7 @@ plataforma dentro da roda; não há nada para compilar e nenhum tempo de execuç
 pip install b4n1-audit
 ```
 
-Requer Python ≥ 3.8. Binário pré-compilado incluído (Linux x64/arm64, Windows x64).
+Requer Python ≥ 3.8. O binário pré-compilado é baixado no primeiro uso (Linux x64/arm64, Windows x64).
 
 ## Início rápido
 
@@ -43,7 +43,7 @@ sarif  = run("sarif", ".")    # SARIF document as text
 ```
 
 `run()` aumenta `AuditError` (com o stderr do binário) quando o processo termina
-diferente de zero. Ordem de resolução binária: `B4N1_AUDIT_BIN` → binário empacotado → `PATH`.
+diferente de zero. Ordem de resolução binária: `B4N1_AUDIT_BIN` → cache/download do release do GitHub → `PATH`.
 
 ## O que verifica
 
@@ -61,7 +61,7 @@ O SDK expõe toda a superfície do mecanismo, por exemplo:
 | `report` | Relatório HTML independente |
 
 ```bash
-# via the bundled binary directly
+# via the resolved binary directly
 python -c "from b4n1audit import binary_path; import sys; print(binary_path())"
 $(python -c "from b4n1audit import binary_path; print(binary_path())") scan .
 ```
@@ -69,4 +69,4 @@ $(python -c "from b4n1audit import binary_path; print(binary_path())") scan .
 ## Licença
 
 Distribuído sob a Business Source License 1.1 (BUSL-1.1) mais um EULA para
-o binário empacotado. O código-fonte é proprietário.
+o binário do motor. O código-fonte é proprietário.

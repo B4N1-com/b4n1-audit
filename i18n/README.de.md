@@ -21,8 +21,8 @@ Sicherheits- und Codequalitätsscanner – ein nativer Kern, Thin Wrapper für P
 [![Go Reference](https://pkg.go.dev/badge/github.com/B4N1-com/b4n1-audit/sdks/go.svg)](https://pkg.go.dev/github.com/B4N1-com/b4n1-audit/sdks/go)
 
 Python-Wrapper für die `b4n1-audit` Engine – eine Sicherheit und Codequalität
-Scanner, der als einzelne vorkompilierte Binärdatei geliefert wird. Die Binärdatei wird pro gebündelt
-Plattform im Rad; Es gibt nichts zu kompilieren und keine externe Laufzeit.
+Scanner, der als einzelne vorkompilierte Binärdatei geliefert wird. Die Binärdatei wird pro
+Plattform beim ersten Aufruf aus dem GitHub-Release heruntergeladen; es gibt nichts zu kompilieren und keine externe Laufzeit.
 
 ## Installieren
 
@@ -30,7 +30,7 @@ Plattform im Rad; Es gibt nichts zu kompilieren und keine externe Laufzeit.
 pip install b4n1-audit
 ```
 
-Erfordert Python ≥ 3.8. Vorkompilierte Binärdatei enthalten (Linux x64/arm64, Windows x64).
+Erfordert Python ≥ 3.8. Die vorkompilierte Binärdatei wird beim ersten Aufruf heruntergeladen (Linux x64/arm64, Windows x64).
 
 ## Schnellstart
 
@@ -43,7 +43,7 @@ sarif  = run("sarif", ".")    # SARIF document as text
 ```
 
 `run()` erhöht `AuditError` (mit dem stderr der Binärdatei), wenn der Prozess beendet wird
-ungleich Null. Binäre Auflösungsreihenfolge: `B4N1_AUDIT_BIN` → gebündelte Binärdatei → `PATH`.
+ungleich Null. Binäre Auflösungsreihenfolge: `B4N1_AUDIT_BIN` → Cache/GitHub-Release-Download → `PATH`.
 
 ## Was es scannt
 
@@ -61,7 +61,7 @@ Das SDK stellt die gesamte Engine-Oberfläche zur Verfügung, zum Beispiel:
 | `report` | Eigenständiger HTML-Bericht |
 
 ```bash
-# via the bundled binary directly
+# via the resolved binary directly
 python -c "from b4n1audit import binary_path; import sys; print(binary_path())"
 $(python -c "from b4n1audit import binary_path; print(binary_path())") scan .
 ```
@@ -69,4 +69,4 @@ $(python -c "from b4n1audit import binary_path; print(binary_path())") scan .
 ## Lizenz
 
 Verteilt unter der Business Source License 1.1 (BUSL-1.1) plus einer EULA für
-die gebündelte Binärdatei. Der Quellcode ist proprietär.
+die Engine-Binärdatei. Der Quellcode ist proprietär.

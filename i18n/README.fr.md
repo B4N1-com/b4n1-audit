@@ -21,8 +21,8 @@ Scanner de sécurité et de qualité du code : un noyau natif, des wrappers fin
 [![Go Reference](https://pkg.go.dev/badge/github.com/B4N1-com/b4n1-audit/sdks/go.svg)](https://pkg.go.dev/github.com/B4N1-com/b4n1-audit/sdks/go)
 
 Wrapper Python pour le `b4n1-audit` moteur - une sécurité et une qualité de code
-scanner livré sous la forme d'un seul binaire précompilé. Le binaire est regroupé par
-plate-forme à l'intérieur de la roue ; il n'y a rien à compiler ni aucun runtime externe.
+scanner livré sous la forme d'un seul binaire précompilé. Le binaire est téléchargé par
+plateforme depuis la release GitHub au premier usage ; il n'y a rien à compiler ni aucun runtime externe.
 
 ## Installer
 
@@ -30,7 +30,7 @@ plate-forme à l'intérieur de la roue ; il n'y a rien à compiler ni aucun run
 pip install b4n1-audit
 ```
 
-Nécessite Python ≥ 3.8. Binaire précompilé inclus (Linux x64/arm64, Windows x64).
+Nécessite Python ≥ 3.8. Le binaire précompilé est téléchargé au premier usage (Linux x64/arm64, Windows x64).
 
 ## Démarrage rapide
 
@@ -43,7 +43,7 @@ sarif  = run("sarif", ".")    # SARIF document as text
 ```
 
 `run()` soulève `AuditError` (avec le stderr du binaire) lorsque le processus se termine
-non nul. Ordre de résolution binaire : `B4N1_AUDIT_BIN` → binaire groupé → `PATH`.
+non nul. Ordre de résolution binaire : `B4N1_AUDIT_BIN` → cache/téléchargement de la release GitHub → `PATH`.
 
 ## Ce qu'il scanne
 
@@ -61,7 +61,7 @@ Le SDK expose la surface complète du moteur, par exemple :
 | `report` | Rapport HTML autonome |
 
 ```bash
-# via the bundled binary directly
+# via the resolved binary directly
 python -c "from b4n1audit import binary_path; import sys; print(binary_path())"
 $(python -c "from b4n1audit import binary_path; print(binary_path())") scan .
 ```
@@ -69,4 +69,4 @@ $(python -c "from b4n1audit import binary_path; print(binary_path())") scan .
 ## Licence
 
 Distribué sous la licence Business Source 1.1 (BUSL-1.1) plus un CLUF pour
-le binaire fourni. Le code source est propriétaire.
+le binaire du moteur. Le code source est propriétaire.
