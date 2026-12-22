@@ -1,6 +1,6 @@
 Gem::Specification.new do |s|
   s.name = "b4n1-audit"
-  s.version = "0.3.5"
+  s.version = "0.3.6"
   s.summary = "Security and code-quality scanner (engine downloaded on first use)"
   s.description = "Thin Ruby wrapper around the b4n1-audit engine. The package carries no binary: it downloads the verified engine for your platform from the GitHub release on first use, then runs from a local cache."
   s.authors = ["Bani Montoya"]

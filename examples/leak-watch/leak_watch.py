@@ -3,7 +3,7 @@
 
 Uses three published SDKs (thin wrappers around precompiled binaries):
 
-  b4n1-audit     0.3.5  scans a folder and returns findings as JSON
+  b4n1-audit     0.3.6  scans a folder and returns findings as JSON
   b4n1-secrets   0.1.8  creates an encrypted vault and round-trips one secret
   b4n1-telemetry 0.1.4  sends one event per finding and reads them back
 

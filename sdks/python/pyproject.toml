@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 # Public SDK for b4n1-audit (BUSL-1.1 + EULA).
 [project]
 name = "b4n1-audit"
-version = "0.3.5"
+version = "0.3.6"
 description = "B4N1 Audit SDK for Python — security & code quality scanner (engine downloaded on first use)"
 authors = [
     {name = "Bani Montoya", email = "banimontoya@gmail.com"}
