@@ -3,8 +3,8 @@
   "project_hash": "8e93e1c64d91780bf5245409475080c5bcca64b486d7fe7325b1287531d65aae",
   "identity_hash": "b4n1",
   "device_dna": "local-dev",
-  "timestamp_utc": 1797965853,
+  "timestamp_utc": 1797977068,
   "calendar_url": "https://alice.btc.calendar.opentimestamps.org",
-  "ots_receipt_b64": "AE9wZW5UaW1lc3RhbXBzAABQcm9vZgC/ieLohOiSlAEIjpPhxk2ReAv1JFQJR1CAxbzKZLSG1/5zJbEodTHWWq7wCNrO2bntfCNnCPEguiitDVKxTCIEaizNp3yGaXpk191S42w8dxbAWjJ0nWMI8BC3abCi96z3WdrrbAjAZw2OCPEgJuUlEZ4tKEwk8AC6p6zgGqLo+D+OFvtHwfiM8oezNYkI8SAeQyrn0G1Ge39FXlvf68aHnB3XAM6zKiudx/3P+yNonwjwIL0TBD79NNuNDkXRbfNq7KXKHickL3FpCHmlVMKj57oJCPEEayrIHfAIbd9pdLXdF6MAg9/jDS75DI4uLWh0dHBzOi8vYWxpY2UuYnRjLmNhbGVuZGFyLm9wZW50aW1lc3RhbXBzLm9yZw==",
+  "ots_receipt_b64": "AE9wZW5UaW1lc3RhbXBzAABQcm9vZgC/ieLohOiSlAEIjpPhxk2ReAv1JFQJR1CAxbzKZLSG1/5zJbEodTHWWq7wCEfJePuror6BCPEgZ8RJrEvH/PRhVHcmgD9swdDUFgcYg/dUt4F/1BwSrpwI8BATYRI7LB6m1TLX7wPN3gmUCPEgadNlQ2J/6WuukiUB2Kk3a1DgtdwlVd9q9wf1yILfWlYI8SBJr4Dgynr8gDsLB6K/vf0lvmycyrYHlzDYtptu96K2kwjxBGsq8+zwCBsJ0tpWrCxgAIPf4w0u+QyOLi1odHRwczovL2FsaWNlLmJ0Yy5jYWxlbmRhci5vcGVudGltZXN0YW1wcy5vcmc=",
   "status": "CalendarPending"
 }
