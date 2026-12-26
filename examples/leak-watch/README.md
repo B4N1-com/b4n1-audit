@@ -2,7 +2,7 @@
 
 A small runnable example that combines three published SDKs:
 
-- **b4n1-audit** (0.3.6) scans a folder and returns the findings as JSON.
+- **b4n1-audit** (0.3.7) scans a folder and returns the findings as JSON.
 - **b4n1-secrets** (0.1.8) creates an encrypted vault and round-trips a rotated key.
 - **b4n1-telemetry** (0.1.4) sends one event per finding and reads them back from the local collector.
 
@@ -15,7 +15,7 @@ caches it.
 ```bash
 python3 -m venv .venv
 . .venv/bin/activate
-pip install b4n1-audit==0.3.6 b4n1-secrets==0.1.8 b4n1-telemetry==0.1.4
+pip install b4n1-audit==0.3.7 b4n1-secrets==0.1.8 b4n1-telemetry==0.1.4
 ```
 
 ## Run

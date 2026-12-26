@@ -30,7 +30,7 @@ public static class Resolver
         return BinaryPath();
     }
 
-    internal const string SdkVersion = "0.3.6";
+    internal const string SdkVersion = "0.3.7";
 
     private const string BinEnv = "B4N1_AUDIT_BIN";
     private const string CacheEnv = "B4N1_AUDIT_CACHE_DIR";

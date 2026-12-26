@@ -12,7 +12,7 @@ require "uri"
 # Orden de resolución: B4N1_AUDIT_BIN (puerta offline) > caché verificada >
 # descarga del release (SHA-256 verificado ANTES de ejecutar).
 module B4n1Audit
-  SDK_VERSION = "0.3.6"
+  SDK_VERSION = "0.3.7"
   BIN_ENV = "B4N1_AUDIT_BIN"
   CACHE_ENV = "B4N1_AUDIT_CACHE_DIR"
   BASE_ENV = "B4N1_AUDIT_RELEASE_BASE_URL"

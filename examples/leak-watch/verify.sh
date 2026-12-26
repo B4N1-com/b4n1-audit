@@ -11,7 +11,7 @@ trap 'rm -rf "$WORK"' EXIT
 cd "$WORK"
 
 # The versions shown in the post.
-AUDIT_VER=0.3.6
+AUDIT_VER=0.3.7
 SECRETS_VER=0.1.8
 TELEMETRY_VER=0.1.4
 
@@ -92,7 +92,7 @@ for label, run in (("cold", cold), ("warm", warm)):
 PY
 echo "== 7. Verify cached binaries downloaded by the SDK resolvers =="
 for spec in \
-    "audit:$B4N1_AUDIT_CACHE_DIR:b4n1/b4n1-audit/0.3.6/linux-amd64/b4n1-audit-linux-amd64" \
+    "audit:$B4N1_AUDIT_CACHE_DIR:b4n1/b4n1-audit/0.3.7/linux-amd64/b4n1-audit-linux-amd64" \
     "secrets:$B4N1_SECRETS_CACHE_DIR:b4n1/b4n1-secrets/0.1.8/linux-amd64/b4n1secrets-linux-amd64" \
     "telemetry:$B4N1_TELEMETRY_CACHE_DIR:b4n1/b4n1-telemetry/0.1.4/linux-amd64/telemetry-server-linux-amd64"
 do

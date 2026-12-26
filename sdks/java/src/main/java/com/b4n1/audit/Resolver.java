@@ -39,7 +39,7 @@ public final class Resolver {
         return binaryPath();
     }
 
-    static final String SDK_VERSION = "0.3.6";
+    static final String SDK_VERSION = "0.3.7";
 
     private static final String BIN_ENV = "B4N1_AUDIT_BIN";
     private static final String CACHE_ENV = "B4N1_AUDIT_CACHE_DIR";

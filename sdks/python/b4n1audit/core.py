@@ -22,7 +22,7 @@ from typing import Any, List, Optional, Union
 
 from ._resolve import BIN_ENV, ResolveError, resolve
 
-__version__ = "0.3.6"
+__version__ = "0.3.7"
 
 
 class AuditError(RuntimeError):
