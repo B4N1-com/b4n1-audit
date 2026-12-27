@@ -4,7 +4,7 @@
 
 # b4n1-audit
 
-Security and code-quality scanner — one native core, thin wrappers for Python, JavaScript, Java and C#.
+Security and code-quality scanner — one native core, thin wrappers for Python, JavaScript, Java, C#, Ruby, PHP and Go.
 
 [English](README.md) · [Español](i18n/README.es.md) · [Deutsch](i18n/README.de.md) · [Français](i18n/README.fr.md) · [Italiano](i18n/README.it.md) · [Português (BR)](i18n/README.pt-BR.md) · [Русский](i18n/README.ru.md) · [العربية](i18n/README.ar.md) · [हिन्दी](i18n/README.hi.md) · [日本語](i18n/README.ja.md) · [한국어](i18n/README.ko.md) · [中文](i18n/README.zh-CN.md)
 
@@ -33,7 +33,7 @@ and verifies its SHA-256. There is nothing to compile and no external runtime.
 pip install b4n1-audit
 ```
 
-Requires Python ≥ 3.8. The precompiled binary is downloaded on first use (Linux x64/arm64, Windows x64).
+Requires Python ≥ 3.8. The precompiled binary is downloaded on first use (Linux x86_64/arm64/x86, macOS x86_64/arm64, Windows x86_64/x86).
 
 ## Quick start
 
