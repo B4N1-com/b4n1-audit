@@ -1,14 +1,14 @@
-[English](../README.md) · [Español](README.es.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Português (BR)](README.pt-BR.md) · [Русский](README.ru.md) · [العربية](README.ar.md) · [हिन्दी](README.hi.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [中文](README.zh-CN.md)
-
 <p align="center">
-  <img src="b4n1_audit_presentation.png" alt="B4N1 Audit — security and code-quality scanner" width="100%" />
+  <img src="../b4n1_audit_presentation.png" alt="B4N1 Audit — security and code-quality scanner" width="100%" />
 </p>
 
 # b4n1-audit
 
-Escáner de seguridad y calidad del código: un núcleo nativo, contenedores delgados para Python, JavaScript, Java y C#.
+Escáner de seguridad y calidad del código: un núcleo nativo, envoltorios finos para Python, JavaScript, Java, C#, Ruby, PHP y Go.
 
-[![License](https://img.shields.io/badge/license-BUSL--1.1-blue.svg)](LICENSE)
+[English](../README.md) · [Español](README.es.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Português (BR)](README.pt-BR.md) · [Русский](README.ru.md) · [العربية](README.ar.md) · [हिन्दी](README.hi.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [中文](README.zh-CN.md)
+
+[![License](https://img.shields.io/badge/license-BUSL--1.1-blue.svg)](../LICENSE)
 [![PyPI](https://img.shields.io/pypi/v/b4n1-audit.svg)](https://pypi.org/project/b4n1-audit/)
 [![PyPI downloads](https://img.shields.io/pypi/dm/b4n1-audit.svg)](https://pypi.org/project/b4n1-audit/)
 [![Pepy downloads](https://img.shields.io/pepy/dt/b4n1-audit.svg)](https://pepy.tech/project/b4n1-audit)
@@ -20,9 +20,12 @@ Escáner de seguridad y calidad del código: un núcleo nativo, contenedores del
 [![Packagist](https://img.shields.io/packagist/v/b4n1/b4n1-audit.svg)](https://packagist.org/packages/b4n1/b4n1-audit)
 [![Go Reference](https://pkg.go.dev/badge/github.com/B4N1-com/b4n1-audit/sdks/go.svg)](https://pkg.go.dev/github.com/B4N1-com/b4n1-audit/sdks/go)
 
-Envoltorio de Python para el `b4n1-audit` motor: seguridad y calidad del código
-escáner que se envía como un único binario precompilado. El binario se descarga por
-plataforma desde el release de GitHub en el primer uso; no hay nada que compilar ni tiempo de ejecución externo.
+> **📖 Manual completo — [b4n1-com.github.io/b4n1-audit](https://b4n1-com.github.io/b4n1-audit/)**
+
+Python envoltorio para el `b4n1-audit` motor: seguridad y calidad del código
+escáner que se envía como un único binario precompilado. El SDK es una envoltura delgada:
+En el primer uso, descarga el binario para su plataforma desde el GitHub liberar
+y verifica su SHA-256. No hay nada que compilar ni tiempo de ejecución externo.
 
 ## Instalar
 
@@ -30,7 +33,7 @@ plataforma desde el release de GitHub en el primer uso; no hay nada que compilar
 pip install b4n1-audit
 ```
 
-Requiere Python ≥ 3.8. El binario precompilado se descarga en el primer uso (Linux x64/arm64, Windows x64).
+Requiere Python ≥ 3.8. El binario precompilado se descarga la primera vez que se utiliza (Linux x86_64/arm64/x86, macOS x86_64/arm64, Windows x86_64/x86).
 
 ## Inicio rápido
 
@@ -43,19 +46,19 @@ sarif  = run("sarif", ".")    # SARIF document as text
 ```
 
 `run()` eleva `AuditError` (con el stderr del binario) cuando el proceso sale
-distinto de cero. Orden de resolución binaria: `B4N1_AUDIT_BIN` → caché/descarga del release de GitHub → `PATH`.
+distinto de cero. Orden de resolución binaria: `B4N1_AUDIT_BIN` → caché / GitHub descargar lanzamiento → `PATH`.
 
 ## lo que escanea
 
-El SDK expone la superficie completa del motor, por ejemplo:
+El SDK expone toda la superficie del motor, por ejemplo:
 
 | Verbo | Objetivo |
 |------|---------|
-| `scan` / `json` | Escaneo de directorio, informe JSON |
+| `scan` / `json` | escaneo de directorio, JSON informe |
 | `sarif` | Salida SARIF para la integración de CI |
 | `cve-check` | Verificación de dependencia CVE con una base de datos integrada |
-| `secrets` | Claves API/tokens en archivos e historial |
-| `scan-ai` | Controles rápidos de inyección, MCP y envenenamiento por repo |
+| `secrets` | API claves/tokens en archivos e historial |
+| `scan-ai` | Inyección rápida, MCP y controles de intoxicación |
 | `memory` | Problemas de seguridad de la memoria (fugas, UB, desbordamientos) |
 | `semgrep` | Motor de reglas de ruta rápida |
 | `report` | Informe HTML autónomo |

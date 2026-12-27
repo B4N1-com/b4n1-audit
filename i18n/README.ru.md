@@ -1,14 +1,14 @@
-[English](../README.md) · [Español](README.es.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Português (BR)](README.pt-BR.md) · [Русский](README.ru.md) · [العربية](README.ar.md) · [हिन्दी](README.hi.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [中文](README.zh-CN.md)
-
 <p align="center">
-  <img src="b4n1_audit_presentation.png" alt="B4N1 Audit — security and code-quality scanner" width="100%" />
+  <img src="../b4n1_audit_presentation.png" alt="B4N1 Audit — security and code-quality scanner" width="100%" />
 </p>
 
 # b4n1-audit
 
-Сканер безопасности и качества кода — одно встроенное ядро, тонкие оболочки для Python, JavaScript, Java и C#.
+Сканер безопасности и качества кода — одно собственное ядро, тонкие оболочки для Python, JavaScript, Java, C#, Ruby, PHP и Go.
 
-[![License](https://img.shields.io/badge/license-BUSL--1.1-blue.svg)](LICENSE)
+[English](../README.md) · [Español](README.es.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Português (BR)](README.pt-BR.md) · [Русский](README.ru.md) · [العربية](README.ar.md) · [हिन्दी](README.hi.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [中文](README.zh-CN.md)
+
+[![License](https://img.shields.io/badge/license-BUSL--1.1-blue.svg)](../LICENSE)
 [![PyPI](https://img.shields.io/pypi/v/b4n1-audit.svg)](https://pypi.org/project/b4n1-audit/)
 [![PyPI downloads](https://img.shields.io/pypi/dm/b4n1-audit.svg)](https://pypi.org/project/b4n1-audit/)
 [![Pepy downloads](https://img.shields.io/pepy/dt/b4n1-audit.svg)](https://pepy.tech/project/b4n1-audit)
@@ -20,9 +20,12 @@
 [![Packagist](https://img.shields.io/packagist/v/b4n1/b4n1-audit.svg)](https://packagist.org/packages/b4n1/b4n1-audit)
 [![Go Reference](https://pkg.go.dev/badge/github.com/B4N1-com/b4n1-audit/sdks/go.svg)](https://pkg.go.dev/github.com/B4N1-com/b4n1-audit/sdks/go)
 
-Обертка Python для `b4n1-audit` движок — безопасность и качество кода
-сканер, который поставляется в виде одного предварительно скомпилированного двоичного файла. Бинарный файл загружается для
-платформы из релиза GitHub при первом использовании; здесь нечего компилировать и нет внешней среды выполнения.
+> **📖 Полное руководство — [b4n1-com.github.io/b4n1-audit](https://b4n1-com.github.io/b4n1-audit/)**
+
+Python обертка для `b4n1-audit` движок — безопасность и качество кода
+сканер, который поставляется в виде одного предварительно скомпилированного двоичного файла.  SDK представляет собой тонкую обертку:
+при первом использовании он загружает двоичный файл для вашей платформы с  GitHub выпускать
+и проверяет его SHA-256. Здесь нечего компилировать и нет внешней среды выполнения.
 
 ## Установить
 
@@ -30,7 +33,7 @@
 pip install b4n1-audit
 ```
 
-Требуется Python ≥ 3.8. Предварительно скомпилированный двоичный файл загружается при первом использовании (Linux x64/arm64, Windows x64).
+Требует Python ≥ 3.8. Предварительно скомпилированный двоичный файл загружается при первом использовании (Linux х86_64/арм64/х86, macOS х86_64/арм64, Windows x86_64/x86).
 
 ## Быстрый старт
 
@@ -43,19 +46,19 @@ sarif  = run("sarif", ".")    # SARIF document as text
 ```
 
 `run()` поднимает `AuditError` (с помощью stderr двоичного файла), когда процесс завершается
-ненулевой. Порядок двоичного разрешения: `B4N1_AUDIT_BIN` → кэш/загрузка из релиза GitHub → `PATH`.
+ненулевой. Порядок двоичного разрешения: `B4N1_AUDIT_BIN` → кэш / GitHub скачать релиз → `PATH`.
 
 ## Что он сканирует
 
-SDK раскрывает всю поверхность движка, например:
+ SDK обнажает всю поверхность двигателя, например:
 
 | Глагол | Цель |
 |------|---------|
-| `scan` / `json` | Сканирование каталога, отчет JSON |
+| `scan` / `json` | сканирование каталогов, JSON отчет |
 | `sarif` | Вывод SARIF для интеграции CI |
 | `cve-check` | Проверка зависимостей CVE по встроенной базе данных |
-| `secrets` | Ключи/токены API в файлах и истории |
-| `scan-ai` | Оперативная инъекция, проверка MCP и репо-отравления |
+| `secrets` | API ключи/токены в файлах и истории |
+| `scan-ai` | Оперативная инъекция, MCP и проверки на отравление репо |
 | `memory` | Проблемы с безопасностью памяти (утечки, UB, переполнения) |
 | `semgrep` | Механизм правил быстрого пути |
 | `report` | Автономный HTML-отчет |
@@ -68,5 +71,5 @@ $(python -c "from b4n1audit import binary_path; print(binary_path())") scan .
 
 ## Лицензия
 
-Распространяется по лицензии Business Source License 1.1 (BUSL-1.1) плюс лицензионному соглашению для
-двоичный файл движка. Исходный код является собственностью.
+Распространяется по лицензии Business Source License 1.1 (BUSL-1.1) плюс EULA для
+бинарный двигатель. Исходный код является собственностью.

@@ -1,14 +1,14 @@
-[English](../README.md) · [Español](README.es.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Português (BR)](README.pt-BR.md) · [Русский](README.ru.md) · [العربية](README.ar.md) · [हिन्दी](README.hi.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [中文](README.zh-CN.md)
-
 <p align="center">
-  <img src="b4n1_audit_presentation.png" alt="B4N1 Audit — security and code-quality scanner" width="100%" />
+  <img src="../b4n1_audit_presentation.png" alt="B4N1 Audit — security and code-quality scanner" width="100%" />
 </p>
 
 # b4n1-audit
 
-Scanner di sicurezza e qualità del codice: un core nativo, wrapper sottili per Python, JavaScript, Java e C#.
+Scanner di sicurezza e qualità del codice: un core nativo, wrapper sottili per Python, JavaScript, Java, C#, Ruby, PHP E Go.
 
-[![License](https://img.shields.io/badge/license-BUSL--1.1-blue.svg)](LICENSE)
+[English](../README.md) · [Español](README.es.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Português (BR)](README.pt-BR.md) · [Русский](README.ru.md) · [العربية](README.ar.md) · [हिन्दी](README.hi.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [中文](README.zh-CN.md)
+
+[![License](https://img.shields.io/badge/license-BUSL--1.1-blue.svg)](../LICENSE)
 [![PyPI](https://img.shields.io/pypi/v/b4n1-audit.svg)](https://pypi.org/project/b4n1-audit/)
 [![PyPI downloads](https://img.shields.io/pypi/dm/b4n1-audit.svg)](https://pypi.org/project/b4n1-audit/)
 [![Pepy downloads](https://img.shields.io/pepy/dt/b4n1-audit.svg)](https://pepy.tech/project/b4n1-audit)
@@ -20,9 +20,12 @@ Scanner di sicurezza e qualità del codice: un core nativo, wrapper sottili per 
 [![Packagist](https://img.shields.io/packagist/v/b4n1/b4n1-audit.svg)](https://packagist.org/packages/b4n1/b4n1-audit)
 [![Go Reference](https://pkg.go.dev/badge/github.com/B4N1-com/b4n1-audit/sdks/go.svg)](https://pkg.go.dev/github.com/B4N1-com/b4n1-audit/sdks/go)
 
-Wrapper Python per il file `b4n1-audit` motore: sicurezza e qualità del codice
-scanner fornito come singolo file binario precompilato. Il binario viene scaricato per
-piattaforma dalla release GitHub al primo uso; non c'è niente da compilare e nessun runtime esterno.
+> **📖 Manuale completo — [b4n1-com.github.io/b4n1-audit](https://b4n1-com.github.io/b4n1-audit/)**
+
+Python involucro per il `b4n1-audit` motore: sicurezza e qualità del codice
+scanner fornito come singolo file binario precompilato. IL SDK è un involucro sottile:
+al primo utilizzo scarica il binario per la tua piattaforma dal file GitHub pubblicazione
+e ne verifica SHA-256. Non c'è niente da compilare e nessun runtime esterno.
 
 ## Installare
 
@@ -30,7 +33,7 @@ piattaforma dalla release GitHub al primo uso; non c'è niente da compilare e ne
 pip install b4n1-audit
 ```
 
-Richiede Python ≥ 3.8. Il binario precompilato viene scaricato al primo uso (Linux x64/arm64, Windows x64).
+Richiede Python ≥ 3.8. Il binario precompilato viene scaricato al primo utilizzo (Linux x86_64/braccio64/x86, macOS x86_64/arm64, Windows x86_64/x86).
 
 ## Avvio rapido
 
@@ -43,19 +46,19 @@ sarif  = run("sarif", ".")    # SARIF document as text
 ```
 
 `run()` rilanci `AuditError` (con lo stderr del binario) quando il processo termina
-diverso da zero. Ordine di risoluzione binaria: `B4N1_AUDIT_BIN` → cache/download dalla release GitHub → `PATH`.
+diverso da zero. Ordine di risoluzione binaria: `B4N1_AUDIT_BIN` → cache / GitHub rilasciare il download → `PATH`.
 
 ## Cosa scansiona
 
-L'SDK espone l'intera superficie del motore, ad esempio:
+IL SDK espone l'intera superficie del motore, ad esempio:
 
 | Verbo | Scopo |
 |------|---------|
-| `scan` / `json` | Scansione della directory, rapporto JSON |
+| `scan` / `json` | Scansione della directory, JSON rapporto |
 | `sarif` | Uscita SARIF per l'integrazione CI |
 | `cve-check` | Controllo CVE delle dipendenze rispetto a un database incorporato |
-| `secrets` | Chiavi/token API nei file e nella cronologia |
-| `scan-ai` | Controlli tempestivi su iniezione, MCP e repo-avvelenamento |
+| `secrets` | API chiavi/token nei file e nella cronologia |
+| `scan-ai` | Iniezione immediata, MCP e controlli sull'avvelenamento da repo |
 | `memory` | Problemi di sicurezza della memoria (perdite, UB, overflow) |
 | `semgrep` | Motore di regole del percorso rapido |
 | `report` | Report HTML autonomo |
@@ -68,5 +71,5 @@ $(python -c "from b4n1audit import binary_path; print(binary_path())") scan .
 
 ## Licenza
 
-Distribuito con licenza Business Source 1.1 (BUSL-1.1) più un EULA per
-il binario del motore. Il codice sorgente è proprietario.
+Distribuito sotto la licenza Business Source 1.1 (BUSL-1.1) più un EULA per
+il motore binario. Il codice sorgente è proprietario.
