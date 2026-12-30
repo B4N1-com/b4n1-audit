@@ -22,6 +22,12 @@
 
 > **📖 पूर्ण मैनुअल — [b4n1-com.github.io/b4n1-audit](https://b4n1-com.github.io/b4n1-audit/)**
 
+> **npm मैलवेयर एडवाइज़री (GHSA-84xf-82x2-m8g6 · OSV MAL-2026-21748) के बारे में:** यह एक
+> **false positive** है। पैकेज एक पतला wrapper है — कोई `postinstall` नहीं, इंस्टॉल के समय कोई नेटवर्क नहीं —
+> और बाइनरी में स्कैनर डिटेक्शन नियम (SQLi/XSS/OWASP पैटर्न) हैं जिन्होंने एक heuristic ट्रिगर की।
+> विवरण, सबूत और दायर विवाद:
+> [b4n1.com/en/blog/b4n1-audit-secrets-false-positive-malware](https://b4n1.com/en/blog/b4n1-audit-secrets-false-positive-malware/).
+
 Python के लिए रैपर `b4n1-audit` इंजन - एक सुरक्षा और कोड-गुणवत्ता
 स्कैनर जो एकल पूर्व संकलित बाइनरी के रूप में शिप होता है।  SDK एक पतला आवरण है:
 पहली बार उपयोग करने पर यह आपके प्लेटफ़ॉर्म के लिए बाइनरी डाउनलोड करता है  GitHub मुक्त करना

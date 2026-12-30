@@ -22,6 +22,12 @@ Scanner de sécurité et de qualité du code : un noyau natif, des enveloppes f
 
 > **📖 Manuel complet — [b4n1-com.github.io/b4n1-audit](https://b4n1-com.github.io/b4n1-audit/)**
 
+> **Au sujet de l'avis de malware npm (GHSA-84xf-82x2-m8g6 · OSV MAL-2026-21748) :** il s'agit
+> d'un **faux positif**. Le paquet est un fin wrapper — pas de `postinstall`, pas de réseau à
+> l'installation — et le binaire contient des règles de détection du scanner (motifs SQLi/XSS/OWASP)
+> qui ont déclenché une heuristique. Détails, preuves et les contestations déposées :
+> [b4n1.com/en/blog/b4n1-audit-secrets-false-positive-malware](https://b4n1.com/en/blog/b4n1-audit-secrets-false-positive-malware/).
+
 Python emballage pour le `b4n1-audit` moteur - une sécurité et une qualité de code
 scanner livré sous la forme d'un seul binaire précompilé. Le SDK est une fine enveloppe :
 lors de la première utilisation, il télécharge le binaire de votre plate-forme à partir du GitHub libérer

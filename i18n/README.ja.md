@@ -22,6 +22,12 @@
 
 > **📖 完全なマニュアル — [b4n1-com.github.io/b4n1-audit](https://b4n1-com.github.io/b4n1-audit/)**
 
+> **npm マルウェアアドバイザリ (GHSA-84xf-82x2-m8g6 · OSV MAL-2026-21748) について:** これは
+> **誤検知**です。パッケージは薄いラッパーで、`postinstall` もインストール時のネットワーク通信も
+> ありません。バイナリにはスキャナーの検出ルール (SQLi/XSS/OWASP パターン) が含まれ、
+> ヒューリスティックを誤作動させました。詳細、証拠、提出した異議:
+> [b4n1.com/en/blog/b4n1-audit-secrets-false-positive-malware](https://b4n1.com/en/blog/b4n1-audit-secrets-false-positive-malware/).
+
 Python のラッパー `b4n1-audit` エンジン — セキ​​ュリティとコード品質
 単一のプリコンパイル済みバイナリとして出荷されるスキャナ。の SDK は薄いラッパーです:
 初めて使用するときに、プラットフォームのバイナリが次の場所からダウンロードされます。 GitHub リリース

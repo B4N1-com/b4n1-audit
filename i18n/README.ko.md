@@ -22,6 +22,11 @@
 
 > **📖 전체 매뉴얼 — [b4n1-com.github.io/b4n1-audit](https://b4n1-com.github.io/b4n1-audit/)**
 
+> **npm 멀웨어 권고 (GHSA-84xf-82x2-m8g6 · OSV MAL-2026-21748)에 대하여:** 이것은
+> **오탐**입니다. 패키지는 얇은 래퍼로, `postinstall`도 설치 시 네트워크도 없으며, 바이너리에는
+> 스캐너 탐지 규칙 (SQLi/XSS/OWASP 패턴)이 포함되어 휴리스틱을 오작동시켰습니다. 세부 사항, 증거, 제출된 이의:
+> [b4n1.com/en/blog/b4n1-audit-secrets-false-positive-malware](https://b4n1.com/en/blog/b4n1-audit-secrets-false-positive-malware/).
+
 Python 포장지 `b4n1-audit` 엔진 — 보안 및 코드 품질
 단일 사전 컴파일된 바이너리로 제공되는 스캐너입니다. 그만큼 SDK 얇은 래퍼입니다.
 처음 사용할 때 플랫폼에 대한 바이너리를 다음에서 다운로드합니다. GitHub 풀어 주다

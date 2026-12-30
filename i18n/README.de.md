@@ -22,6 +22,13 @@ Sicherheits- und Codequalitätsscanner – ein nativer Kern, dünne Wrapper für
 
 > **📖 Vollständiges Handbuch — [b4n1-com.github.io/b4n1-audit](https://b4n1-com.github.io/b4n1-audit/)**
 
+> **Zum npm-Malware-Hinweis (GHSA-84xf-82x2-m8g6 · OSV MAL-2026-21748):** es handelt sich um
+> einen **Fehlalarm**. Das Paket ist ein dünner Wrapper — kein `postinstall`, keine
+> Netzwerkverbindung zur Installationszeit — und die Binärdatei enthält Erkennungsregeln des
+> Scanners (SQLi/XSS/OWASP-Muster), die eine Heuristik ausgelöst haben. Details, Belege und
+> die eingereichten Einsprüche:
+> [b4n1.com/en/blog/b4n1-audit-secrets-false-positive-malware](https://b4n1.com/en/blog/b4n1-audit-secrets-false-positive-malware/).
+
 Python Wrapper für die `b4n1-audit` Engine – eine Sicherheit und Codequalität
 Scanner, der als einzelne vorkompilierte Binärdatei geliefert wird. Der SDK ist eine dünne Hülle:
 Bei der ersten Verwendung lädt es die Binärdatei für Ihre Plattform von herunter GitHub freigeben

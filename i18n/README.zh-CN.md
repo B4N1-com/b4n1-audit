@@ -22,6 +22,11 @@
 
 > **📖 完整手册 — [b4n1-com.github.io/b4n1-audit](https://b4n1-com.github.io/b4n1-audit/)**
 
+> **关于 npm 恶意软件公告 (GHSA-84xf-82x2-m8g6 · OSV MAL-2026-21748):** 这是一个
+> **误报**。该包是一个薄封装 —— 没有 `postinstall`，安装时没有网络 —— 且二进制文件包含扫描器
+> 检测规则 (SQLi/XSS/OWASP 模式)，触发了启发式判断。详情、证据及已提交的争议:
+> [b4n1.com/en/blog/b4n1-audit-secrets-false-positive-malware](https://b4n1.com/en/blog/b4n1-audit-secrets-false-positive-malware/).
+
 Python 包装纸 `b4n1-audit` 引擎——安全性和代码质量
 作为单个预编译二进制文件提供的扫描器。这 SDK 是一个薄包装纸：
 第一次使用时，它会从以下位置下载适合您平台的二进制文件： GitHub 发布

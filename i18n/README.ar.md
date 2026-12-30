@@ -22,6 +22,11 @@
 
 > **📖 الدليل كاملاً — [b4n1-com.github.io/b4n1-audit](https://b4n1-com.github.io/b4n1-audit/)**
 
+> **حول تنبيه البرمجيات الخبيثة في npm (GHSA-84xf-82x2-m8g6 · OSV MAL-2026-21748):** هو
+> **إنذار كاذب**. الحزمة غلاف رقيق — بدون `postinstall`، بدون شبكة أثناء التثبيت — والملف
+> الثُّنائي يحتوي على قواعد كشف الماسح (أنماط SQLi/XSS/OWASP) التي فعّلت heuristic. التفاصيل والأدلة والنزاعات المقدمة:
+> [b4n1.com/en/blog/b4n1-audit-secrets-false-positive-malware](https://b4n1.com/en/blog/b4n1-audit-secrets-false-positive-malware/).
+
 Python المجمع ل `b4n1-audit` المحرك - أمان وجودة التعليمات البرمجية
 الماسح الضوئي الذي يأتي كملف ثنائي واحد مترجم مسبقًا. ال SDK عبارة عن غلاف رقيق:
 عند الاستخدام لأول مرة، يقوم بتنزيل الملف الثنائي لنظامك الأساسي من ملف GitHub يطلق
