@@ -22,6 +22,13 @@ Security and code-quality scanner — one native core, thin wrappers for Python,
 
 > **📖 Full manual — [b4n1-com.github.io/b4n1-audit](https://b4n1-com.github.io/b4n1-audit/)**
 
+> **About the npm malware advisory (GHSA-84xf-82x2-m8g6 · OSV MAL-2026-21748):** it is a
+> **false positive**. The package is a thin wrapper — no `postinstall`, no network at
+> install time — and the binary contains scanner detection rules (SQLi/XSS/OWASP
+> patterns) that tripped a heuristic. Details, evidence and the filed disputes:
+> [b4n1.com/en/blog/b4n1-audit-secrets-false-positive-malware](https://b4n1.com/en/blog/b4n1-audit-secrets-false-positive-malware/).
+
+
 Python wrapper for the `b4n1-audit` engine — a security and code-quality
 scanner that ships as a single precompiled binary. The SDK is a thin wrapper:
 on first use it downloads the binary for your platform from the GitHub release
