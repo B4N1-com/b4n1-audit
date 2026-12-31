@@ -1,14 +1,14 @@
 <p align="center">
-  <img src="../b4n1_audit_presentation.png" alt="B4N1 Audit — security and code-quality scanner" width="100%" />
+  <img src="b4n1_audit_presentation.png" alt="B4N1 Audit — security and code-quality scanner" width="100%" />
 </p>
 
 # b4n1-audit
 
-Сканер безопасности и качества кода — одно собственное ядро, тонкие оболочки для Python, JavaScript, Java, C#, Ruby, PHP и Go.
+Сканер безопасности и качества кода — одно встроенное ядро, тонкие оболочки для Python, JavaScript, Java, C#, Ruby, PHP и Go.
 
-[English](../README.md) · [Español](README.es.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Português (BR)](README.pt-BR.md) · [Русский](README.ru.md) · [العربية](README.ar.md) · [हिन्दी](README.hi.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [中文](README.zh-CN.md)
+[English](README.md) · [Español](i18n/README.es.md) · [Deutsch](i18n/README.de.md) · [Français](i18n/README.fr.md) · [Italiano](i18n/README.it.md) · [Português (BR)](i18n/README.pt-BR.md) · [Русский](i18n/README.ru.md) · [العربية](i18n/README.ar.md) · [हिन्दी](i18n/README.hi.md) · [日本語](i18n/README.ja.md) · [한국어](i18n/README.ko.md) · [中文](i18n/README.zh-CN.md)
 
-[![License](https://img.shields.io/badge/license-BUSL--1.1-blue.svg)](../LICENSE)
+[![License](https://img.shields.io/badge/license-BUSL--1.1-blue.svg)](LICENSE)
 [![PyPI](https://img.shields.io/pypi/v/b4n1-audit.svg)](https://pypi.org/project/b4n1-audit/)
 [![PyPI downloads](https://img.shields.io/pypi/dm/b4n1-audit.svg)](https://pypi.org/project/b4n1-audit/)
 [![Pepy downloads](https://img.shields.io/pepy/dt/b4n1-audit.svg)](https://pepy.tech/project/b4n1-audit)
@@ -22,15 +22,16 @@
 
 > **📖 Полное руководство — [b4n1-com.github.io/b4n1-audit](https://b4n1-com.github.io/b4n1-audit/)**
 
-> **Об уведомлении о вредоносном ПО в npm (GHSA-84xf-82x2-m8g6 · OSV MAL-2026-21748):** это
-> **ложное срабатывание**. Пакет — тонкая обёртка: без `postinstall`, без сети во время
-> установки, а бинарный файл содержит правила обнаружения сканера (шаблоны SQLi/XSS/OWASP),
-> сработавшие по эвристике. Подробности, доказательства и поданные споры:
-> [b4n1.com/en/blog/b4n1-audit-secrets-false-positive-malware](https://b4n1.com/en/blog/b4n1-audit-secrets-false-positive-malware/).
+> **Информация о вредоносном ПО npm (GHSA-84xf-82x2-m8g6 · OSV MAL-2026-21748):** это
+> **ложноположительный**. Упаковка представляет собой тонкую обертку — нет. `postinstall`, нет сети в
+> время установки — и двоичный файл содержит правила обнаружения сканера (SQLi/XSS/OWASP
+> шаблоны), что нарушило эвристику. Подробности, доказательства и заявленные споры:
+> [b4n1.com/ru/блог/b4n1-audit-secrets-false-positive-malware](https://b4n1.com/en/blog/b4n1-audit-secrets-false-positive-malware/).
 
-Python обертка для `b4n1-audit` движок — безопасность и качество кода
-сканер, который поставляется в виде одного предварительно скомпилированного двоичного файла.  SDK представляет собой тонкую обертку:
-при первом использовании он загружает двоичный файл для вашей платформы с  GitHub выпускать
+
+Обертка Python для `b4n1-audit` движок — безопасность и качество кода
+сканер, который поставляется в виде одного предварительно скомпилированного двоичного файла. SDK представляет собой тонкую обертку:
+при первом использовании он загружает двоичный файл для вашей платформы из выпуска GitHub.
 и проверяет его SHA-256. Здесь нечего компилировать и нет внешней среды выполнения.
 
 ## Установить
@@ -39,7 +40,7 @@ Python обертка для `b4n1-audit` движок — безопаснос�
 pip install b4n1-audit
 ```
 
-Требует Python ≥ 3.8. Предварительно скомпилированный двоичный файл загружается при первом использовании (Linux х86_64/арм64/х86, macOS х86_64/арм64, Windows x86_64/x86).
+Требуется Python ≥ 3.8. Предварительно скомпилированный двоичный файл загружается при первом использовании (Linux x86_64/arm64/x86, macOS x86_64/arm64, Windows x86_64/x86).
 
 ## Быстрый старт
 
@@ -52,19 +53,19 @@ sarif  = run("sarif", ".")    # SARIF document as text
 ```
 
 `run()` поднимает `AuditError` (с помощью stderr двоичного файла), когда процесс завершается
-ненулевой. Порядок двоичного разрешения: `B4N1_AUDIT_BIN` → кэш / GitHub скачать релиз → `PATH`.
+ненулевой. Порядок двоичного разрешения: `B4N1_AUDIT_BIN` → кэш / загрузка релиза GitHub → `PATH`.
 
 ## Что он сканирует
 
- SDK обнажает всю поверхность двигателя, например:
+SDK раскрывает всю поверхность движка, например:
 
 | Глагол | Цель |
 |------|---------|
-| `scan` / `json` | сканирование каталогов, JSON отчет |
+| `scan` / `json` | Сканирование каталога, отчет JSON |
 | `sarif` | Вывод SARIF для интеграции CI |
 | `cve-check` | Проверка зависимостей CVE по встроенной базе данных |
-| `secrets` | API ключи/токены в файлах и истории |
-| `scan-ai` | Оперативная инъекция, MCP и проверки на отравление репо |
+| `secrets` | Ключи/токены API в файлах и истории |
+| `scan-ai` | Оперативная инъекция, проверка MCP и репо-отравления |
 | `memory` | Проблемы с безопасностью памяти (утечки, UB, переполнения) |
 | `semgrep` | Механизм правил быстрого пути |
 | `report` | Автономный HTML-отчет |
@@ -77,5 +78,5 @@ $(python -c "from b4n1audit import binary_path; print(binary_path())") scan .
 
 ## Лицензия
 
-Распространяется по лицензии Business Source License 1.1 (BUSL-1.1) плюс EULA для
+Распространяется по лицензии Business Source License 1.1 (BUSL-1.1) плюс лицензионному соглашению для
 бинарный двигатель. Исходный код является собственностью.

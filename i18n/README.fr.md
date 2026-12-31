@@ -1,14 +1,14 @@
 <p align="center">
-  <img src="../b4n1_audit_presentation.png" alt="B4N1 Audit — security and code-quality scanner" width="100%" />
+  <img src="b4n1_audit_presentation.png" alt="B4N1 Audit — security and code-quality scanner" width="100%" />
 </p>
 
 # b4n1-audit
 
-Scanner de sécurité et de qualité du code : un noyau natif, des enveloppes fines pour Python, JavaScript, Java, C#, Ruby, PHP et Go.
+Scanner de sécurité et de qualité du code : un noyau natif, des wrappers fins pour Python, JavaScript, Java, C#, Ruby, PHP et Go.
 
-[English](../README.md) · [Español](README.es.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Português (BR)](README.pt-BR.md) · [Русский](README.ru.md) · [العربية](README.ar.md) · [हिन्दी](README.hi.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [中文](README.zh-CN.md)
+[English](README.md) · [Español](i18n/README.es.md) · [Deutsch](i18n/README.de.md) · [Français](i18n/README.fr.md) · [Italiano](i18n/README.it.md) · [Português (BR)](i18n/README.pt-BR.md) · [Русский](i18n/README.ru.md) · [العربية](i18n/README.ar.md) · [हिन्दी](i18n/README.hi.md) · [日本語](i18n/README.ja.md) · [한국어](i18n/README.ko.md) · [中文](i18n/README.zh-CN.md)
 
-[![License](https://img.shields.io/badge/license-BUSL--1.1-blue.svg)](../LICENSE)
+[![License](https://img.shields.io/badge/license-BUSL--1.1-blue.svg)](LICENSE)
 [![PyPI](https://img.shields.io/pypi/v/b4n1-audit.svg)](https://pypi.org/project/b4n1-audit/)
 [![PyPI downloads](https://img.shields.io/pypi/dm/b4n1-audit.svg)](https://pypi.org/project/b4n1-audit/)
 [![Pepy downloads](https://img.shields.io/pepy/dt/b4n1-audit.svg)](https://pepy.tech/project/b4n1-audit)
@@ -22,15 +22,16 @@ Scanner de sécurité et de qualité du code : un noyau natif, des enveloppes f
 
 > **📖 Manuel complet — [b4n1-com.github.io/b4n1-audit](https://b4n1-com.github.io/b4n1-audit/)**
 
-> **Au sujet de l'avis de malware npm (GHSA-84xf-82x2-m8g6 · OSV MAL-2026-21748) :** il s'agit
-> d'un **faux positif**. Le paquet est un fin wrapper — pas de `postinstall`, pas de réseau à
-> l'installation — et le binaire contient des règles de détection du scanner (motifs SQLi/XSS/OWASP)
-> qui ont déclenché une heuristique. Détails, preuves et les contestations déposées :
-> [b4n1.com/en/blog/b4n1-audit-secrets-false-positive-malware](https://b4n1.com/en/blog/b4n1-audit-secrets-false-positive-malware/).
+> **À propos de l'avis sur les logiciels malveillants npm (GHSA-84xf-82x2-m8g6 · OSV MAL-2026-21748) :** il s'agit d'un
+> **faux positif**. Le paquet est un emballage fin — non `postinstall`, pas de réseau à
+> heure d'installation — et le binaire contient des règles de détection du scanner (SQLi/XSS/OWASP
+> modèles) qui ont déclenché une heuristique. Détails, preuves et litiges déposés :
+> [b4n1.com/fr/blog/b4n1-audit-secrets-false-positive-malware](https://b4n1.com/en/blog/b4n1-audit-secrets-false-positive-malware/).
 
-Python emballage pour le `b4n1-audit` moteur - une sécurité et une qualité de code
-scanner livré sous la forme d'un seul binaire précompilé. Le SDK est une fine enveloppe :
-lors de la première utilisation, il télécharge le binaire de votre plate-forme à partir du GitHub libérer
+
+Wrapper Python pour le `b4n1-audit` moteur - une sécurité et une qualité de code
+scanner livré sous la forme d'un seul binaire précompilé. Le SDK est un mince wrapper :
+lors de la première utilisation, il télécharge le binaire de votre plate-forme à partir de la version GitHub
 et vérifie son SHA-256. Il n'y a rien à compiler ni aucun runtime externe.
 
 ## Installer
@@ -39,7 +40,7 @@ et vérifie son SHA-256. Il n'y a rien à compiler ni aucun runtime externe.
 pip install b4n1-audit
 ```
 
-Nécessite Python ≥ 3.8. Le binaire précompilé est téléchargé lors de la première utilisation (Linux x86_64/bras64/x86, macOS x86_64/bras64, Windows x86_64/x86).
+Nécessite Python ≥ 3.8. Le binaire précompilé est téléchargé lors de la première utilisation (Linux x86_64/arm64/x86, macOS x86_64/arm64, Windows x86_64/x86).
 
 ## Démarrage rapide
 
@@ -52,19 +53,19 @@ sarif  = run("sarif", ".")    # SARIF document as text
 ```
 
 `run()` soulève `AuditError` (avec le stderr du binaire) lorsque le processus se termine
-non nul. Ordre de résolution binaire : `B4N1_AUDIT_BIN` → cache / GitHub télécharger la version → `PATH`.
+non nul. Ordre de résolution binaire : `B4N1_AUDIT_BIN` → cache / téléchargement de la version GitHub → `PATH`.
 
 ## Ce qu'il scanne
 
-Le SDK expose toute la surface du moteur, par exemple :
+Le SDK expose la surface complète du moteur, par exemple :
 
 | Verbe | But |
 |------|---------|
-| `scan` / `json` | Analyse de répertoire, JSON rapport |
+| `scan` / `json` | Analyse de répertoire, rapport JSON |
 | `sarif` | Sortie SARIF pour l'intégration CI |
 | `cve-check` | Vérification CVE des dépendances par rapport à une base de données intégrée |
-| `secrets` | API clés/jetons dans les fichiers et l'historique |
-| `scan-ai` | Injection rapide, MCP et contrôles de repo-empoisonnement |
+| `secrets` | Clés/jetons API dans les fichiers et l'historique |
+| `scan-ai` | Contrôles d'injection rapide, de MCP et de repo-empoisonnement |
 | `memory` | Problèmes de sécurité mémoire (fuites, UB, débordements) |
 | `semgrep` | Moteur de règles accélérées |
 | `report` | Rapport HTML autonome |
@@ -77,5 +78,5 @@ $(python -c "from b4n1audit import binary_path; print(binary_path())") scan .
 
 ## Licence
 
-Distribué sous la licence Business Source 1.1 (BUSL-1.1) plus un EULA pour
+Distribué sous la licence Business Source 1.1 (BUSL-1.1) plus un CLUF pour
 le binaire du moteur. Le code source est propriétaire.

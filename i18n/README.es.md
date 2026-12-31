@@ -1,14 +1,14 @@
 <p align="center">
-  <img src="../b4n1_audit_presentation.png" alt="B4N1 Audit — security and code-quality scanner" width="100%" />
+  <img src="b4n1_audit_presentation.png" alt="B4N1 Audit — security and code-quality scanner" width="100%" />
 </p>
 
 # b4n1-audit
 
-Escáner de seguridad y calidad del código: un núcleo nativo, envoltorios finos para Python, JavaScript, Java, C#, Ruby, PHP y Go.
+Escáner de seguridad y calidad de código: un núcleo nativo, contenedores delgados para Python, JavaScript, Java, C#, Ruby, PHP y Go.
 
-[English](../README.md) · [Español](README.es.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Português (BR)](README.pt-BR.md) · [Русский](README.ru.md) · [العربية](README.ar.md) · [हिन्दी](README.hi.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [中文](README.zh-CN.md)
+[English](README.md) · [Español](i18n/README.es.md) · [Deutsch](i18n/README.de.md) · [Français](i18n/README.fr.md) · [Italiano](i18n/README.it.md) · [Português (BR)](i18n/README.pt-BR.md) · [Русский](i18n/README.ru.md) · [العربية](i18n/README.ar.md) · [हिन्दी](i18n/README.hi.md) · [日本語](i18n/README.ja.md) · [한국어](i18n/README.ko.md) · [中文](i18n/README.zh-CN.md)
 
-[![License](https://img.shields.io/badge/license-BUSL--1.1-blue.svg)](../LICENSE)
+[![License](https://img.shields.io/badge/license-BUSL--1.1-blue.svg)](LICENSE)
 [![PyPI](https://img.shields.io/pypi/v/b4n1-audit.svg)](https://pypi.org/project/b4n1-audit/)
 [![PyPI downloads](https://img.shields.io/pypi/dm/b4n1-audit.svg)](https://pypi.org/project/b4n1-audit/)
 [![Pepy downloads](https://img.shields.io/pepy/dt/b4n1-audit.svg)](https://pepy.tech/project/b4n1-audit)
@@ -22,15 +22,16 @@ Escáner de seguridad y calidad del código: un núcleo nativo, envoltorios fino
 
 > **📖 Manual completo — [b4n1-com.github.io/b4n1-audit](https://b4n1-com.github.io/b4n1-audit/)**
 
-> **Sobre el aviso de malware de npm (GHSA-84xf-82x2-m8g6 · OSV MAL-2026-21748):** es un
-> **falso positivo**. El paquete es un envoltorio fino — sin `postinstall`, sin red en
-> tiempo de instalación — y el binario contiene reglas de detección del scanner (patrones
-> SQLi/XSS/OWASP) que activaron una heurística. Detalles, evidencia y las disputas presentadas:
-> [b4n1.com/en/blog/b4n1-audit-secrets-false-positive-malware](https://b4n1.com/en/blog/b4n1-audit-secrets-false-positive-malware/).
+> **Acerca del aviso de malware npm (GHSA-84xf-82x2-m8g6 · OSV MAL-2026-21748):** es un
+> **falso positivo**. El paquete es un envoltorio fino, no. `postinstall`, no hay red en
+> tiempo de instalación, y el binario contiene reglas de detección del escáner (SQLi/XSS/OWASP
+> patrones) que activaron una heurística. Detalles, pruebas y disputas interpuestas:
+> [b4n1.com/es/blog/b4n1-audit-secrets-false-positive-malware](https://b4n1.com/en/blog/b4n1-audit-secrets-false-positive-malware/).
 
-Python envoltorio para el `b4n1-audit` motor: seguridad y calidad del código
-escáner que se envía como un único binario precompilado. El SDK es una envoltura delgada:
-En el primer uso, descarga el binario para su plataforma desde el GitHub liberar
+
+Envoltorio de Python para el `b4n1-audit` motor: seguridad y calidad del código
+escáner que se envía como un único binario precompilado. El SDK es un contenedor delgado:
+En el primer uso, descarga el binario para su plataforma desde la versión de GitHub.
 y verifica su SHA-256. No hay nada que compilar ni tiempo de ejecución externo.
 
 ## Instalar
@@ -52,19 +53,19 @@ sarif  = run("sarif", ".")    # SARIF document as text
 ```
 
 `run()` eleva `AuditError` (con el stderr del binario) cuando el proceso sale
-distinto de cero. Orden de resolución binaria: `B4N1_AUDIT_BIN` → caché / GitHub descargar lanzamiento → `PATH`.
+distinto de cero. Orden de resolución binaria: `B4N1_AUDIT_BIN` → descarga de caché / lanzamiento de GitHub → `PATH`.
 
 ## lo que escanea
 
-El SDK expone toda la superficie del motor, por ejemplo:
+El SDK expone la superficie completa del motor, por ejemplo:
 
 | Verbo | Objetivo |
 |------|---------|
-| `scan` / `json` | escaneo de directorio, JSON informe |
+| `scan` / `json` | Escaneo de directorio, informe JSON |
 | `sarif` | Salida SARIF para la integración de CI |
 | `cve-check` | Verificación de dependencia CVE con una base de datos integrada |
-| `secrets` | API claves/tokens en archivos e historial |
-| `scan-ai` | Inyección rápida, MCP y controles de intoxicación |
+| `secrets` | Claves API/tokens en archivos e historial |
+| `scan-ai` | Controles rápidos de inyección, MCP y envenenamiento por repo |
 | `memory` | Problemas de seguridad de la memoria (fugas, UB, desbordamientos) |
 | `semgrep` | Motor de reglas de ruta rápida |
 | `report` | Informe HTML autónomo |
